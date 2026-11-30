@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#000">
+<html lang="en" id="mbs" style="background:#F2F2F2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1728,6 +1728,277 @@ if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
 .reviewCard{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;margin:8px 0 12px;box-shadow:var(--shadow)}.reviewCard.reviewDone{border-color:rgba(45,180,115,.35)}.reviewIcon{width:38px;height:38px;border-radius:12px;background:var(--primarySoft);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--primary)}.reviewBody{flex:1;min-width:0}.reviewTitle{font-weight:800;font-size:12.5px}.reviewSub{font-size:10px;color:var(--mut);margin-top:3px}.reviewBtn{padding:8px 10px;border-radius:10px;background:var(--primary);color:#06101A;font-size:10.5px;font-weight:800}.insightPanel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;margin:8px 0 12px}.insightTitle{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--primary);margin-bottom:7px}.insightLine{font-size:11.5px;line-height:1.5;color:var(--ink2);padding:5px 0}.insightLine+.insightLine{border-top:1px solid var(--line)}
 #taskAgingSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}#taskAgingSummary>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:8px 4px;text-align:center}#taskAgingSummary b{display:block;font-size:16px}#taskAgingSummary span{font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}.taskAging{font-weight:800!important}.taskAging.bad{color:var(--coral)!important;background:var(--coralSoft)!important}.taskAging.soon{color:var(--sOrange)!important}
 .proModal{position:fixed;inset:0;z-index:100000;display:grid;place-items:end center}.proBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(5px);animation:proFade 120ms ease-out}.proDialog{position:relative;width:min(680px,100%);max-height:min(88vh,760px);overflow:auto;background:var(--bg);border:1px solid var(--line);padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));animation:simpleModalIn 150ms ease-out}.proDialogHead{display:flex;align-items:center;justify-content:space-between}.proDialogHead h2{margin:3px 0 0;font-size:22px}.iconClose{width:38px;height:38px;border-radius:12px;background:var(--card2);font-size:24px;color:var(--mut)}.reviewMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.reviewMetrics>div{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 7px;text-align:center}.reviewMetrics b{display:block;font-size:20px;color:var(--primary)}.reviewMetrics span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-top:2px}.reviewLabel{display:block;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:14px 2px 6px}.reviewInput{width:100%;min-height:84px;resize:vertical}.reviewActions{display:flex;gap:8px;margin-top:14px}.reviewActions button{flex:1}@keyframes proFade{from{opacity:0}to{opacity:1}}body.proModalOpen{overflow:hidden}@media (max-width:420px){.pdStats{gap:4px}.pdStats>div{padding:8px 2px}.pdStats strong{font-size:16px}.pdFooter{font-size:9px}.reviewTitle{font-size:12px}}
+</style>
+<link rel="preload" href="oswald.woff2" as="font" type="font/woff2" crossorigin>
+<style id="momentum-stark-ui">
+/* =====================================================================================
+   MOMENTUM · STARK UI  (restyle layer — presentation only, loaded last)
+   Matches the Momentum React app: mono palette, 3px ink borders, hard offset shadows,
+   zero radius, Oswald uppercase display type, JetBrains Mono labels, Plus Jakarta body.
+   Removing this <style> block restores the previous look; no logic depends on it.
+   ===================================================================================== */
+@font-face{font-family:"Oswald";src:url("oswald.woff2") format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("plusjakarta.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("jetbrainsmono.woff2") format("woff2");font-weight:100 800;font-display:swap}
+html#mbs#mbs{
+  --mb-display:"Oswald","Plus Jakarta Sans",system-ui,sans-serif;
+  --mb-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mb-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --mb-bw:3px; --mb-shadow:4px 4px 0 var(--mb-edge); --mb-shadow-sm:3px 3px 0 var(--mb-edge);
+  --mb-edge:#000;
+  --fSys:var(--mb-body)!important; --fDisp:var(--mb-display)!important; --fBody:var(--mb-body)!important;
+  --bg:#F2F2F2!important; --bg2:#FFFFFF!important; --card:#FFFFFF!important; --card2:#F2F2F2!important; --card3:#E5E5E5!important;
+  --surface1:#FFFFFF!important; --surface2:#F2F2F2!important; --cardBg:#FFFFFF!important;
+  --ink:#000000!important; --ink2:#171717!important; --mut:#4A4A4A!important; --mut2:#4A4A4A!important;
+  --line:#000000!important; --line2:#000000!important; --gline:rgba(0,0,0,.12)!important;
+  --ringOff:#E5E5E5!important; --ringOffDim:#F2F2F2!important; --barOff:#E5E5E5!important;
+  --dockBg:#FFFFFF!important; --scrimBg:rgba(0,0,0,.5)!important;
+  --shadow:none!important; --shadowUp:none!important;
+  --r-sm:0px!important; --r-md:0px!important; --r-lg:0px!important; --r-xl:0px!important;
+  
+  --amber:#000000!important; --amberDeep:#000000!important; --amberSoft:#E6E6E6!important; --onAccent:#FFFFFF!important;
+  --primary:#000000!important; --primarySoft:#E6E6E6!important;
+  
+  --coral:#DC2626!important; --coralSoft:rgba(220,38,38,.12)!important;
+  --green:#15803D!important; --sGreen:#15803D!important;
+  --ice:#1D4ED8!important; --sBlue:#1D4ED8!important; --iceSoft:rgba(29,78,216,.12)!important;
+  --sOrange:#C2410C!important; --sPurple:#6D28D9!important; --sYellow:#A16207!important;
+  --tx-amber:#000000!important; --tx-coral:#000000!important; --tx-blue:#000000!important; --tx-green:#000000!important;
+  --tx-purple:#000000!important; --tx-teal:#000000!important; --tx-pink:#000000!important; --tx-orange:#000000!important; --tx-indigo:#000000!important;
+}
+@media (min-width:640px){
+html#mbs#mbs{--mb-shadow:6px 6px 0 var(--mb-edge)}
+}
+html#mbs#mbs:not(.light){
+  --mb-edge:#FFFFFF;
+  --bg:#000000!important; --bg2:#0B0B0B!important; --card:#0B0B0B!important; --card2:#161616!important; --card3:#242424!important;
+  --surface1:#0B0B0B!important; --surface2:#161616!important; --cardBg:#0B0B0B!important;
+  --ink:#FFFFFF!important; --ink2:#E5E5E5!important; --mut:#A3A3A3!important; --mut2:#A3A3A3!important;
+  --line:#FFFFFF!important; --line2:#FFFFFF!important; --gline:rgba(255,255,255,.14)!important;
+  --ringOff:#242424!important; --ringOffDim:#161616!important; --barOff:#242424!important;
+  --dockBg:#0B0B0B!important; --scrimBg:rgba(0,0,0,.72)!important;
+  --amber:#FFFFFF!important; --amberDeep:#E5E5E5!important; --amberSoft:#242424!important; --onAccent:#000000!important;
+  --primary:#FFFFFF!important; --primarySoft:#242424!important;
+  --coral:#F87171!important; --coralSoft:rgba(248,113,113,.16)!important;
+  --green:#4ADE80!important; --sGreen:#4ADE80!important;
+  --ice:#60A5FA!important; --sBlue:#60A5FA!important; --iceSoft:rgba(96,165,250,.16)!important;
+  --sOrange:#FB923C!important; --sPurple:#C4B5FD!important; --sYellow:#FACC15!important;
+  --tx-amber:#FFFFFF!important; --tx-coral:#FFFFFF!important; --tx-blue:#FFFFFF!important; --tx-green:#FFFFFF!important;
+  --tx-purple:#FFFFFF!important; --tx-teal:#FFFFFF!important; --tx-pink:#FFFFFF!important; --tx-orange:#FFFFFF!important; --tx-indigo:#FFFFFF!important;
+}
+html#mbs#mbs.amoled{--card:#000000!important;--bg2:#000000!important;--card2:#111111!important;--card3:#1C1C1C!important;--dockBg:#000000!important}
+html#mbs#mbs.light:not(.p-lagoon):not(.p-frost):not(.p-sakura):not(.p-violet):not(.p-mono){--amber:#D97706!important;--amberDeep:#B45309!important;--amberSoft:rgba(217,119,6,.14)!important;--onAccent:#FFFFFF!important;--primary:#D97706!important}
+html#mbs#mbs:not(.light):not(.p-lagoon):not(.p-frost):not(.p-sakura):not(.p-violet):not(.p-mono){--amber:#F59E0B!important;--amberDeep:#D97706!important;--amberSoft:rgba(245,158,11,.16)!important;--onAccent:#000000!important;--primary:#F59E0B!important}
+html#mbs#mbs.light.p-lagoon{--amber:#0F9F7A!important;--amberDeep:#0B7A5D!important;--amberSoft:rgba(15,159,122,.14)!important;--onAccent:#FFFFFF!important;--primary:#0F9F7A!important}
+html#mbs#mbs:not(.light).p-lagoon{--amber:#2FC6A0!important;--amberDeep:#1FA885!important;--amberSoft:rgba(47,198,160,.16)!important;--onAccent:#000000!important;--primary:#2FC6A0!important}
+html#mbs#mbs.light.p-frost{--amber:#2563EB!important;--amberDeep:#1D4ED8!important;--amberSoft:rgba(37,99,235,.14)!important;--onAccent:#FFFFFF!important;--primary:#2563EB!important}
+html#mbs#mbs:not(.light).p-frost{--amber:#60A5FA!important;--amberDeep:#3B82F6!important;--amberSoft:rgba(96,165,250,.16)!important;--onAccent:#000000!important;--primary:#60A5FA!important}
+html#mbs#mbs.light.p-sakura{--amber:#C8327B!important;--amberDeep:#A12360!important;--amberSoft:rgba(200,50,123,.14)!important;--onAccent:#FFFFFF!important;--primary:#C8327B!important}
+html#mbs#mbs:not(.light).p-sakura{--amber:#F472B6!important;--amberDeep:#EC4899!important;--amberSoft:rgba(244,114,182,.16)!important;--onAccent:#000000!important;--primary:#F472B6!important}
+html#mbs#mbs.light.p-violet{--amber:#6D28D9!important;--amberDeep:#5B21B6!important;--amberSoft:rgba(109,40,217,.14)!important;--onAccent:#FFFFFF!important;--primary:#6D28D9!important}
+html#mbs#mbs:not(.light).p-violet{--amber:#A78BFA!important;--amberDeep:#8B5CF6!important;--amberSoft:rgba(167,139,250,.16)!important;--onAccent:#000000!important;--primary:#A78BFA!important}
+html#mbs#mbs .page, html#mbs#mbs #pgToday, html#mbs#mbs #pgHabits, html#mbs#mbs #pgTasks, html#mbs#mbs #pgExp, html#mbs#mbs #pgJr, html#mbs#mbs #pgStats, html#mbs#mbs #pgAI, html#mbs#mbs #pgSet, html#mbs#mbs #pgVault{--area:var(--ink)!important;--tAccent:var(--amber)!important;--tAccentSoft:var(--amberSoft)!important;--tAccentBorder:var(--mb-edge)!important}
+html#mbs#mbs, html#mbs#mbs body{background:var(--bg)!important;color:var(--ink)}
+html#mbs#mbs body{font-family:var(--mb-body)!important;-webkit-font-smoothing:antialiased}
+html#mbs#mbs#mbs *, html#mbs#mbs#mbs *::before, html#mbs#mbs#mbs *::after{border-radius:0!important}
+html#mbs#mbs *{text-shadow:none!important}
+html#mbs#mbs #paperLayer{display:none!important}
+html#mbs#mbs ::selection{background:var(--ink);color:var(--bg)}
+html#mbs#mbs :focus-visible{outline:3px solid var(--amber)!important;outline-offset:2px}
+html#mbs#mbs h1, html#mbs#mbs .h1row h1, html#mbs#mbs .taskHeadTitle h1, html#mbs#mbs #pgToday h1, html#mbs#mbs #pgHabits h1, html#mbs#mbs #pgTasks h1, html#mbs#mbs #pgExp h1, html#mbs#mbs #pgJr h1, html#mbs#mbs #pgStats h1, html#mbs#mbs #pgAI h1, html#mbs#mbs #pgSet h1, html#mbs#mbs #pgVault h1{
+  font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:-.01em!important;
+  font-size:44px!important;line-height:.98!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+@media (min-width:1000px){
+html#mbs#mbs h1, html#mbs#mbs .h1row h1, html#mbs#mbs .taskHeadTitle h1, html#mbs#mbs #pgToday h1, html#mbs#mbs #pgHabits h1, html#mbs#mbs #pgTasks h1, html#mbs#mbs #pgExp h1, html#mbs#mbs #pgJr h1, html#mbs#mbs #pgStats h1, html#mbs#mbs #pgAI h1, html#mbs#mbs #pgSet h1, html#mbs#mbs #pgVault h1{font-size:64px!important}
+}
+html#mbs#mbs h2, html#mbs#mbs .sheet h2, html#mbs#mbs h3{font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:0!important}
+html#mbs#mbs .eyebrow, html#mbs#mbs #dateLine{font-family:var(--mb-mono)!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.06em!important;
+  background:var(--ink);color:var(--bg)!important;padding:4px 8px;margin-bottom:10px!important}
+html#mbs#mbs .pageSub, html#mbs#mbs .taskSubtitle, html#mbs#mbs .aiCommandIntro, html#mbs#mbs .setS, html#mbs#mbs .lbl, html#mbs#mbs .hmBigOf, html#mbs#mbs .cstreak, html#mbs#mbs .hmStreakLine{font-family:var(--mb-mono)!important}
+html#mbs#mbs .pageSub, html#mbs#mbs .taskSubtitle, html#mbs#mbs .aiCommandIntro{font-size:12.5px!important;color:var(--ink2)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin-top:10px!important}
+html#mbs#mbs .sectLbl, html#mbs#mbs .secH, html#mbs#mbs .sectLbl[data-txc], html#mbs#mbs .secH[data-txc]{align-items:center;gap:6px;width:fit-content!important;max-width:100%;font-family:var(--mb-mono)!important;font-size:11px!important;font-weight:700!important;
+  letter-spacing:.06em!important;text-transform:uppercase!important;background:var(--ink)!important;color:var(--bg)!important;padding:4px 8px!important;margin-bottom:12px!important}
+html#mbs#mbs .sectLbl .ic, html#mbs#mbs .secH .ic, html#mbs#mbs .sectLbl[data-txc] .ic, html#mbs#mbs .secH[data-txc] .ic, html#mbs#mbs .sectLbl[data-txc] *, html#mbs#mbs .secH[data-txc] *{color:var(--bg)!important}
+html#mbs#mbs .sectLbl .ic svg, html#mbs#mbs .secH .ic svg{width:13px!important;height:13px!important}
+html#mbs#mbs .card, html#mbs#mbs .hmSec, html#mbs#mbs .hmSpaces, html#mbs#mbs .todaySyncBar, html#mbs#mbs .taskCard, html#mbs#mbs .taskDash, html#mbs#mbs .taskStatCardV2, html#mbs#mbs .jrStatCard, html#mbs#mbs .jrNav, html#mbs#mbs .expHero2, html#mbs#mbs .aiSetup, html#mbs#mbs .insCard, html#mbs#mbs .chartBox, html#mbs#mbs .achvCompact, html#mbs#mbs .setGroupList, html#mbs#mbs .vaultUnlockCard, html#mbs#mbs .jrNewBtn, html#mbs#mbs .vaultCard, html#mbs#mbs .setCard, html#mbs#mbs .jrCard, html#mbs#mbs .todayProgress, html#mbs#mbs .empty, html#mbs#mbs .dailyIns, html#mbs#mbs .statCard, html#mbs#mbs .txRow, html#mbs#mbs .aiCfg, html#mbs#mbs .jrDCard, html#mbs#mbs .hmCard, html#mbs#mbs .receiptBox{
+  background:var(--card)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow)!important;background-image:none!important}
+html#mbs#mbs .hmSec.hmFeature{border-color:var(--mb-edge)!important}
+html#mbs#mbs .taskCard.overdue{box-shadow:var(--mb-shadow)!important;border-left-width:10px!important;border-left-color:var(--coral)!important}
+html#mbs#mbs .txRow{box-shadow:none!important;border-width:2px!important}
+html#mbs#mbs .card{margin-bottom:16px!important}
+html#mbs#mbs .hmSec, html#mbs#mbs .hmSpaces, html#mbs#mbs .todaySyncBar{margin-bottom:22px!important}
+html#mbs#mbs .stat, html#mbs#mbs .jrTile, html#mbs#mbs .expSum .es, html#mbs#mbs .taskStatCardV2 > *{background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important}
+html#mbs#mbs .btnP, html#mbs#mbs button.primary, html#mbs#mbs .primary.btn, html#mbs#mbs #fab, html#mbs#mbs .jnGo, html#mbs#mbs #aiSetupBtn{
+  background:var(--amber)!important;color:var(--onAccent)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;
+  font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.03em!important;transition:transform .1s ease,box-shadow .1s ease!important}
+html#mbs#mbs .btnS, html#mbs#mbs .sbtn, html#mbs#mbs .ghost, html#mbs#mbs .todaySyncBtn, html#mbs#mbs .taskHeadBtn, html#mbs#mbs .jrBookBtn, html#mbs#mbs .selToggle, html#mbs#mbs .taskSortBtn, html#mbs#mbs .jrSumBtn{
+  background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;
+  font-family:var(--mb-display)!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.03em!important}
+html#mbs#mbs .sbtn.acc{background:var(--amber)!important;color:var(--onAccent)!important}
+html#mbs#mbs .danger, html#mbs#mbs .sbtn.danger, html#mbs#mbs .btnS.danger{color:var(--coral)!important;border-color:var(--coral)!important}
+html#mbs#mbs .btnP:active, html#mbs#mbs button.primary:active, html#mbs#mbs #fab:active, html#mbs#mbs .btnS:active, html#mbs#mbs .sbtn:active, html#mbs#mbs .ghost:active, html#mbs#mbs .todaySyncBtn:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 var(--mb-edge)!important}
+html#mbs#mbs .iconBtn, html#mbs#mbs .srchBtn{border:2px solid var(--mb-edge)!important;background:var(--card)!important;color:var(--ink)!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+html#mbs#mbs .profileChip{border:2px solid var(--mb-edge)!important;background:var(--card)!important;color:var(--ink)!important;font-family:var(--mb-mono)!important}
+html#mbs#mbs .chip, html#mbs#mbs .payeeChip, html#mbs#mbs .tpl, html#mbs#mbs .jrMoodOpt, html#mbs#mbs .uaiCategory, html#mbs#mbs .uaiHint, html#mbs#mbs .heroAcctChip, html#mbs#mbs .taskPill{
+  background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;
+  font-family:var(--mb-mono)!important;font-weight:700!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:.04em!important}
+html#mbs#mbs .chip.on, html#mbs#mbs .chip.sel, html#mbs#mbs .payeeChip.on, html#mbs#mbs .tpl.on, html#mbs#mbs .jrMoodOpt.on, html#mbs#mbs .chip[aria-pressed="true"], html#mbs#mbs .chip.active{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html#mbs#mbs .seg, html#mbs#mbs .segX, html#mbs#mbs .trendSeg, html#mbs#mbs .kindSeg{background:var(--card)!important;border:2px solid var(--mb-edge)!important;padding:0!important;gap:0!important;box-shadow:none!important}
+html#mbs#mbs .seg button, html#mbs#mbs .segX button, html#mbs#mbs .trendSeg button, html#mbs#mbs .kindSeg button{background:transparent!important;color:var(--ink)!important;border:0!important;border-right:2px solid var(--mb-edge)!important;box-shadow:none!important;
+  font-family:var(--mb-mono)!important;font-weight:700!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:.04em!important}
+html#mbs#mbs .seg button:last-child, html#mbs#mbs .segX button:last-child, html#mbs#mbs .trendSeg button:last-child, html#mbs#mbs .kindSeg button:last-child{border-right:0!important}
+html#mbs#mbs .seg button.on, html#mbs#mbs .segX button.on, html#mbs#mbs .trendSeg button.on, html#mbs#mbs .kindSeg button.on, html#mbs#mbs .seg button.sel, html#mbs#mbs .segX button.sel{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .inp, html#mbs#mbs input.inp, html#mbs#mbs select.inp, html#mbs#mbs textarea.inp, html#mbs#mbs .materialSearch, html#mbs#mbs .uaiInp{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;font-family:var(--mb-body)!important}
+html#mbs#mbs .inp:focus, html#mbs#mbs .uaiInp:focus{outline:3px solid var(--amber)!important;outline-offset:1px}
+html#mbs#mbs .inp::placeholder{color:var(--mut)!important;font-family:var(--mb-mono);font-size:.9em;text-transform:uppercase!important}
+html#mbs#mbs .tog{border:2px solid var(--mb-edge)!important;background:var(--card)!important}
+html#mbs#mbs .tog::after, html#mbs#mbs .tog::before{background:var(--ink)!important;box-shadow:none!important}
+html#mbs#mbs .tog.on{background:var(--ink)!important}
+html#mbs#mbs .tog.on::after, html#mbs#mbs .tog.on::before{background:var(--bg)!important}
+html#mbs#mbs .sheet, html#mbs#mbs .paneSheet, html#mbs#mbs .materialActionSheet{background:var(--card)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow)!important}
+html#mbs#mbs .grab{background:var(--ink)!important;height:4px!important;width:44px!important}
+html#mbs#mbs .snack, html#mbs#mbs #toast, html#mbs#mbs .toast{background:var(--ink)!important;color:var(--bg)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:4px 4px 0 var(--amber)!important;
+  font-family:var(--mb-mono)!important;font-weight:700!important;text-transform:uppercase!important;font-size:12px!important}
+html#mbs#mbs #tabbar.dock, html#mbs#mbs .dock{background:var(--card)!important;border:0!important;border-top:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html#mbs#mbs #tabbar .tab{color:var(--ink)!important;background:transparent!important;font-family:var(--mb-display)!important}
+html#mbs#mbs #tabbar .tab .tabLbl{font-family:var(--mb-display)!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.02em!important;font-size:12px!important;color:inherit!important;opacity:1!important}
+html#mbs#mbs #tabbar .tab svg{color:inherit!important;stroke:currentColor}
+html#mbs#mbs #tabbar .tab.on, html#mbs#mbs #tabbar .tab.on[data-tab]{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs #tabbar .tab.on svg, html#mbs#mbs #tabbar .tab.on .tabLbl, html#mbs#mbs #tabbar .tab.on .ic{color:var(--bg)!important;background:transparent!important;padding:0!important;margin:0!important}
+html#mbs#mbs #tabbar .tab.onParent{color:var(--ink)!important}
+html#mbs#mbs #tabbar .tab.on::before, html#mbs#mbs #tabbar .tab.on::after{display:none!important}
+html#mbs#mbs #tabbar .navFab{background:var(--amber)!important;color:var(--onAccent)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important}
+@media (min-width:1000px){
+html#mbs#mbs #tabbar.dock{border-top:0!important;border-right:var(--mb-bw) solid var(--mb-edge)!important;background:var(--card)!important;counter-reset:mbnav}
+html#mbs#mbs #tabbar .navBrand{font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important;font-size:30px!important;letter-spacing:-.01em!important;
+    border:var(--mb-bw) solid var(--mb-edge);padding:8px 12px!important;justify-content:center;color:var(--ink)!important;margin-bottom:22px!important}
+html#mbs#mbs #tabbar .navBrand .navLogo{display:none!important}
+html#mbs#mbs #tabbar .tab{counter-increment:mbnav}
+html#mbs#mbs #tabbar .tab:not(.navCreate)::before{content:counter(mbnav,decimal-leading-zero) ".";display:inline-block!important;font-family:var(--mb-mono);font-size:12px;color:var(--mut);margin-right:2px;position:static!important;width:auto!important;height:auto!important;background:none!important}
+html#mbs#mbs #tabbar .tab:not(.navCreate) svg{display:none!important}
+html#mbs#mbs #tabbar .tab:not(.navCreate) .tabLbl{font-size:20px!important;font-weight:600!important;color:var(--mut)!important}
+html#mbs#mbs #tabbar .tab.on:not(.navCreate){background:transparent!important;color:var(--ink)!important}
+html#mbs#mbs #tabbar .tab.on:not(.navCreate) .tabLbl{color:var(--ink)!important;box-shadow:inset 0 -3px 0 var(--ink)}
+html#mbs#mbs #tabbar .tab.on:not(.navCreate)::before{display:inline-block!important;color:var(--mut)}
+html#mbs#mbs #tabbar .tab:not(.navCreate):hover .tabLbl{color:var(--ink)!important}
+html#mbs#mbs #tabbar .navSecHead{font-family:var(--mb-mono)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;
+    color:var(--bg)!important;background:var(--ink);padding:3px 8px!important;width:fit-content!important;align-self:flex-start;margin:18px 12px 6px!important}
+html#mbs#mbs #tabbar .navCreate{background:var(--amber)!important;color:var(--onAccent)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important}
+html#mbs#mbs #tabbar .navCreate .navFab{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important}
+html#mbs#mbs #tabbar .navCreate .tabLbl{color:inherit!important;font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important}
+}
+html#mbs#mbs .hmSpaceGrid .sq{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;background-image:none!important}
+html#mbs#mbs .hmSpaceGrid .sq .ic, html#mbs#mbs .hmSpaceGrid .sq svg{color:var(--ink)!important}
+html#mbs#mbs .sq svg, html#mbs#mbs .sq svg *{stroke:var(--ink)!important}
+html#mbs#mbs .hmSpaceGrid button:active .sq{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mb-edge)!important}
+html#mbs#mbs .spLbl{font-family:var(--mb-display)!important;font-weight:600!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:.02em!important;color:var(--ink)!important}
+html#mbs#mbs .hmNextRow{border-bottom:1px solid var(--line)!important;background:transparent!important}
+html#mbs#mbs .hmNextRow:last-child{border-bottom:0!important}
+html#mbs#mbs .hmNextIc, html#mbs#mbs .hmRank{background:var(--ink)!important;color:var(--bg)!important;font-family:var(--mb-mono)!important}
+html#mbs#mbs .hmNextRow.late .hmNextIc{background:var(--coral)!important;color:#fff!important}
+html#mbs#mbs .hmNextTime{font-family:var(--mb-mono)!important;text-transform:uppercase!important;font-size:11px!important;font-weight:700}
+html#mbs#mbs .hmNextTitle{font-weight:600!important;color:var(--ink)!important}
+html#mbs#mbs .hmBigNum{font-family:var(--mb-display)!important;font-weight:700!important;font-size:48px!important;color:var(--ink)!important}
+html#mbs#mbs .hmBigDen{color:var(--mut)!important}
+html#mbs#mbs .hmBigOf{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600;font-size:15px!important;color:var(--ink)!important}
+html#mbs#mbs .hmG3t{background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important}
+html#mbs#mbs .hmG3t b{font-family:var(--mb-display)!important;font-weight:700!important;color:var(--ink)!important}
+html#mbs#mbs .hmG3l{font-family:var(--mb-mono)!important;text-transform:uppercase!important;font-size:10px!important}
+html#mbs#mbs .hmG3i, html#mbs#mbs .hmG3i .ic{color:var(--ink)!important;background:transparent!important}
+html#mbs#mbs .todaySyncDot{background:var(--mut)!important}
+html#mbs#mbs .todaySyncText{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600}
+html#mbs#mbs .todaySyncSub{font-family:var(--mb-mono)!important;font-size:11.5px!important}
+html#mbs#mbs #list .card .cname, html#mbs#mbs .cname{font-family:var(--mb-display)!important;font-weight:600!important;text-transform:uppercase!important;font-size:18px!important;letter-spacing:.01em!important;color:var(--ink)!important}
+html#mbs#mbs .card .emo{border:2px solid var(--mb-edge)!important;background:var(--card2)!important}
+html#mbs#mbs .chk{border:var(--mb-bw) solid var(--mb-edge)!important;background:var(--card)!important;box-shadow:none!important}
+html#mbs#mbs .chk.done, html#mbs#mbs .chk.on, html#mbs#mbs .card.done .chk{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .mday{border:2px solid var(--mb-edge)!important}
+html#mbs#mbs .habitsProg{height:14px!important;padding:0!important;background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;overflow:hidden}
+html#mbs#mbs .habitsProg > i{display:block;height:100%!important;background:var(--ink)!important;background-image:none!important}
+html#mbs#mbs .taskCheck{border:var(--mb-bw) solid var(--mb-edge)!important;background:var(--card)!important}
+html#mbs#mbs .taskPri{font-family:var(--mb-mono)!important;font-weight:700!important;text-transform:uppercase!important}
+html#mbs#mbs .expHero2 .heroSpark{filter:none}
+html#mbs#mbs .txIco{border:2px solid var(--mb-edge)!important;background:var(--card2)!important}
+html#mbs#mbs .txDay{font-family:var(--mb-mono)!important}
+html#mbs#mbs .aiComposer{background:var(--card)!important;border-top:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:none!important}
+html#mbs#mbs .uaiSend{background:var(--amber)!important;color:var(--onAccent)!important;border:2px solid var(--mb-edge)!important}
+html#mbs#mbs .setGroupList{padding:0!important;overflow:hidden}
+html#mbs#mbs .setGroupList > *{border-bottom:2px solid var(--mb-edge)!important;background:transparent!important}
+html#mbs#mbs .setGroupList > *:last-child{border-bottom:0!important}
+html#mbs#mbs .setCard2Ic, html#mbs#mbs .setGroupList .ic{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .setT{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-size:16px!important;letter-spacing:.01em!important}
+html#mbs#mbs ::-webkit-scrollbar{width:6px;height:6px}
+html#mbs#mbs ::-webkit-scrollbar-track{background:transparent}
+html#mbs#mbs ::-webkit-scrollbar-thumb{background:var(--mb-edge)}
+@media (prefers-reduced-motion:reduce){
+html#mbs#mbs *, html#mbs#mbs *::before, html#mbs#mbs *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+html#mbs#mbs .taskHeadBtn.taskAddBtn, html#mbs#mbs #pgTasks .taskAddBtn{background:var(--amber)!important;color:var(--onAccent)!important;border:var(--mb-bw) solid var(--mb-edge)!important;font-weight:700!important;box-shadow:var(--mb-shadow-sm)!important}
+html#mbs#mbs .taskAddBtn svg, html#mbs#mbs .taskAddBtn svg *, html#mbs#mbs .taskAddBtn .ic, html#mbs#mbs .jnGo svg, html#mbs#mbs .jnGo svg *, html#mbs#mbs .btnP svg, html#mbs#mbs .btnP svg *, html#mbs#mbs .btnP .ic{stroke:currentColor!important;color:inherit!important}
+html#mbs#mbs .jrNav{padding:0!important;gap:0!important;box-shadow:none!important;border-width:2px!important}
+html#mbs#mbs .jrNavItem{border-right:2px solid var(--mb-edge)!important;background:transparent!important;color:var(--ink)!important;font-family:var(--mb-mono)!important;font-weight:700!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:.04em!important}
+html#mbs#mbs .jrNavItem:last-child{border-right:0!important}
+html#mbs#mbs .jrNavItem.on{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .jrNavItem .lb{color:inherit!important;font:inherit!important;text-transform:inherit}
+html#mbs#mbs .jnIc{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .jnIc svg, html#mbs#mbs .jnIc svg *{stroke:var(--bg)!important}
+html#mbs#mbs .jnTx b{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:18px!important;color:var(--ink)!important}
+html#mbs#mbs .jnTx small{font-family:var(--mb-mono)!important;color:var(--mut)!important;opacity:1!important}
+html#mbs#mbs .jrRowTitle, html#mbs#mbs.light .jrRowTitle, html#mbs#mbs .jrCard .jrTt, html#mbs#mbs.light .jrCard .jrTt{color:var(--ink)!important;font-weight:600!important}
+html#mbs#mbs .chip.sel, html#mbs#mbs .sheet .chip.sel, html#mbs#mbs .sheet :is(#taskReminderRow,#expAcctGrid,#expToGrid,#expCatGrid,#expSubGrid) button.sel, html#mbs#mbs .sgQc .chip.sel{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html#mbs#mbs .taskSectionTitle, html#mbs#mbs #pgStats .lbl, html#mbs#mbs #pgAI .lbl, html#mbs#mbs .setGroupLbl, html#mbs#mbs .dataGroupLbl, html#mbs#mbs .jrMemHead, html#mbs#mbs .jrSecTitle, html#mbs#mbs .monthHead, html#mbs#mbs .jrMonth, html#mbs#mbs .stSecT{
+  font-family:var(--mb-display)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.01em!important;color:var(--ink)!important}
+html#mbs#mbs .setGroupLbl, html#mbs#mbs .dataGroupLbl{font-family:var(--mb-mono)!important;font-size:11px!important;background:var(--ink);color:var(--bg)!important;padding:3px 8px!important;width:fit-content!important}
+html#mbs#mbs .setGroupLbl *, html#mbs#mbs .dataGroupLbl *{color:var(--bg)!important}
+html#mbs#mbs [data-mq] > span:first-child{background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;background-image:none!important;color:var(--ink)!important}
+html#mbs#mbs [data-mq] > span:first-child svg, html#mbs#mbs [data-mq] > span:first-child svg *{stroke:var(--ink)!important;color:var(--ink)!important}
+html#mbs#mbs [data-mq]:active > span:first-child{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mb-edge)!important}
+html#mbs#mbs [data-mq] b{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600!important;font-size:12px!important;color:var(--ink)!important}
+html#mbs#mbs .habitsProg{height:14px!important;padding:0!important;background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;overflow:hidden}
+html#mbs#mbs .habitsProg > i{display:block;height:100%!important;background:var(--ink)!important;background-image:none!important}
+html#mbs#mbs .sq svg, html#mbs#mbs .sq svg *{stroke:var(--ink)!important}
+html#mbs#mbs .heroAcctChip.on, html#mbs#mbs .taskPill.sel, html#mbs#mbs .taskPill.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html#mbs#mbs .eyebrow:empty{background:none!important;padding:0!important;margin:0!important}
+@media (min-width:1000px){
+html#mbs#mbs #tabbar .navCreate{counter-increment:none!important}
+}
+html#mbs#mbs .eyebrow, html#mbs#mbs #dateLine{width:fit-content!important;max-width:100%;align-self:flex-start}
+html#mbs#mbs .hmRank{background:transparent!important;color:inherit!important}
+html#mbs#mbs .actionIcon{background:var(--ink)!important;color:var(--bg)!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html#mbs#mbs .actionIcon svg, html#mbs#mbs .actionIcon svg *{stroke:var(--bg)!important;color:var(--bg)!important}
+html#mbs#mbs .actionTitle{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600!important;font-size:16px!important}
+html#mbs#mbs .actionSub{font-family:var(--mb-mono)!important;font-size:11.5px!important}
+html#mbs#mbs .actionItem{border-bottom:1px solid var(--line)!important}
+html#mbs#mbs .wk7 .wc{border:2px solid var(--mb-edge)!important;background:var(--card)!important;color:var(--ink)!important}
+html#mbs#mbs .wk7 .done .wc, html#mbs#mbs.light .wk7 .done .wc{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .wk7 .done .wc svg, html#mbs#mbs .wk7 .done .wc svg *{stroke:var(--bg)!important}
+html#mbs#mbs .wk7 .froz .wc{background:var(--ice)!important;border-color:var(--ice)!important;color:#fff!important}
+html#mbs#mbs .wk7 .done + .done .wc::before, html#mbs#mbs .wk7 .done + .froz .wc::before, html#mbs#mbs .wk7 .froz + .done .wc::before{background:var(--ink)!important;height:3px!important;margin-top:-1.5px!important}
+html#mbs#mbs #list .card .chk.on, html#mbs#mbs.light #list .card .chk.on{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
+html#mbs#mbs #list .card .chk.on svg, html#mbs#mbs #list .card .chk.on .ic, html#mbs#mbs.light #list .card .chk.on svg{color:var(--bg)!important;stroke:var(--bg)!important}
+html#mbs#mbs .wk7 .today .wc, html#mbs#mbs .wk7 .wc.today{box-shadow:inset 0 0 0 2px var(--bg),0 0 0 2px var(--ink)!important;outline:0!important}
+html#mbs#mbs .sectLbl.wkExLbl{width:auto!important;background:transparent!important;color:var(--ink)!important;padding:0!important;justify-content:space-between}
+html#mbs#mbs .sectLbl.wkExLbl > *{color:var(--ink)!important}
+html#mbs#mbs .sectLbl.wkExLbl .ic{color:var(--ink)!important}
+html#mbs#mbs .wkWeekBar{background:var(--card)!important;border:2px solid var(--mb-edge)!important;height:12px!important}
+html#mbs#mbs .wkWeekBar > i{background:var(--ink)!important;height:100%!important}
+html#mbs#mbs .wkWeekHabit .ic{width:auto!important;height:auto!important;min-width:0!important;display:inline!important;font-family:var(--mb-mono);font-size:11.5px!important;color:var(--mut)!important}
+html#mbs#mbs .wkWeekTop span{font-family:var(--mb-mono)!important;text-transform:uppercase!important;font-size:11px!important;font-weight:700}
+html#mbs#mbs .wkStat{background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important}
+html#mbs#mbs .wkStat b{font-family:var(--mb-display)!important;color:var(--ink)!important}
+html#mbs#mbs .wkStat span{font-family:var(--mb-mono)!important;text-transform:uppercase!important;font-size:10px!important}
+html#mbs#mbs #authGateView{background:var(--bg)!important;background-image:none!important}
+html#mbs#mbs #authGateView::before, html#mbs#mbs #authGateView::after, html#mbs#mbs .agCard::before, html#mbs#mbs .agCard::after{display:none!important}
+html#mbs#mbs .agCard{background:var(--card)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow)!important;padding:28px 22px!important}
+html#mbs#mbs .agLogo{display:none!important}
+html#mbs#mbs #agTitle{display:inline-block;border:var(--mb-bw) solid var(--mb-edge);padding:6px 14px 8px!important;font-size:38px!important;margin-bottom:6px!important}
+html#mbs#mbs .agSub, html#mbs#mbs .agFine, html#mbs#mbs .orRule span{font-family:var(--mb-mono)!important;color:var(--mut)!important}
+html#mbs#mbs .agSub{font-size:12.5px!important}
+html#mbs#mbs .orRule span{text-transform:uppercase!important;font-size:11px!important;background:var(--card)!important}
+html#mbs#mbs .orRule::before, html#mbs#mbs .orRule::after{background:var(--mb-edge)!important;height:1px!important}
+html#mbs#mbs .gBtn{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600!important;letter-spacing:.03em!important}
+html#mbs#mbs .wkExLbl svg, html#mbs#mbs .wkExLbl svg *{stroke:var(--ink)!important;color:var(--ink)!important}
+html#mbs#mbs #jrReadSheet h1, html#mbs#mbs #jrReadSheet h2, html#mbs#mbs #jrReadSheet h3, html#mbs#mbs #jrReadSheet .jrReadTitle{text-transform:none!important}
 </style>
 </head>
 <body>
@@ -17778,5 +18049,31 @@ window.__HT_PRO__='productivity-suite-v2';
 
 
 
+<script id="momentum-stark-ui-init">
+/* Momentum stark UI: one-time switch to the new default look (light + mono), like the Momentum app's
+   first-run upgrade. Runs once per profile (also after sign-in / profile switch, because it hooks
+   applyTheme); afterwards Theme and Accent in Settings work exactly as before. */
+(function(){
+  function starkMigrate(){
+    try{
+      if(typeof state==='undefined'||!state||!state.set||state.set.starkUi) return false;
+      state.set.starkUi=1; state.set.theme='light'; state.set.pal='mono';
+      return true;
+    }catch(e){ return false; }
+  }
+  try{
+    if(typeof applyTheme==='function'){
+      var orig=applyTheme;
+      applyTheme=function(){
+        var changed=starkMigrate();
+        var r=orig.apply(this,arguments);
+        if(changed){ try{ if(typeof applyUiTune==='function') applyUiTune(); if(typeof persist==='function') persist(); if(typeof renderSet==='function'&&document.getElementById('thRow')) renderSet(); }catch(e){} }
+        return r;
+      };
+      applyTheme();
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
