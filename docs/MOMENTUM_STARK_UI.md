@@ -92,3 +92,22 @@ All 12 test suites pass (194/194), same as before the restyle.
 - Past Money (transactions, accounts/cards, bills, budgets) and Sleep records are deleted, on load and
   before every save, so a cloud sync cannot bring them back.
 - Tests: Tasks suite replaced by removal checks (TRM-01..04); core/ai/newfeat/edge/money updated. 145/145.
+
+## Clean-up, Appearance trim, Home habits, Weekly review, Backup reminder
+- Excel "Everything": Habits, Log, Mood, Workouts, Journal, Summary only (no Tasks/Money/Accounts/Budgets/Sleep
+  sheets or summary lines). Monthly PDF (already hidden since build 96): sleep and money removed from its content.
+- Android: Tasks and Money widgets removed from the manifest (no longer offered); pinned-tasks notification and
+  quick-add notification are turned off. The Log hub widget already hides Tasks and Sleep.
+- AI chips: "Analyze my spending" -> "Reflect on my journal", "Overdue" -> "Mood trend"; Plan my day / Prepare
+  tomorrow / Show my progress no longer mention tasks, sleep or money. "Weekly review" opens the review screen.
+- Appearance: Theme, Text size, Palette, Font style, Greyscale (+ journal display options). Removed: Design
+  (Modern/Classic, forced to the new look), Spaces layout, Motion, Bold text, Font weight, Accessibility.
+  Bold text, font weight and accessibility were reset to their defaults once.
+- Home: the Spaces grid is replaced by "Today's habits" (tick/untick from Home, tap a name for details) with
+  links to the weekly review and all habits; Insights and Settings moved to header buttons.
+- Weekly review: any week (arrows), habits completion and per-habit bars, needs-attention list, 7-day mood,
+  journal highlights and tags, workouts; optional AI summary with one suggestion (cached per week).
+  Opens from Home, Insights and the AI "Weekly review" chip; Android back closes it.
+- Backup reminder: a Home card when the last backup is 30+ days old (or never, after a week of use);
+  "Back up now" runs the backup, "Later" snoozes 7 days. Each successful backup resets it.
+- Tests: HOME-05 (today's habits + header buttons), SET-12 (appearance), DATA-03 (6 sheets). 144/144.

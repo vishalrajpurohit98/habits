@@ -103,18 +103,12 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_loghub_info"/>
         </receiver>
-        <receiver android:name=".TasksWidget" android:exported="true" android:label="@string/wg_tasks_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tasks_info"/>
-        </receiver>
+        <!-- TasksWidget removed: Tasks is no longer part of the app -->
         <receiver android:name=".HabitsWidget" android:exported="true" android:label="@string/wg_habits_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_habits_info"/>
         </receiver>
-        <receiver android:name=".MoneyWidget" android:exported="true" android:label="@string/wg_money_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_money_info"/>
-        </receiver>
+        <!-- MoneyWidget removed: Money is no longer part of the app -->
         <receiver android:name=".MoodWidget" android:exported="true" android:label="@string/wg_mood_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mood_info"/>
