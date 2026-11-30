@@ -53,3 +53,9 @@ All 12 test suites pass (194/194), same as before the restyle.
   Journal reminder row no longer squeezed; the compact title bar on scroll is restyled.
 - Tests updated: SET-01 ignores capitalisation; AI-16 checks the new model-list policy. 194/194 pass;
   crash test 0 errors.
+
+## Follow-up
+- Groq built-in model list updated to Groq's current lineup (GPT-OSS 120B/20B, Qwen 3.8 27B). Groq shut
+  down Llama 4 Scout and Qwen3-32B (Jul 2026), Llama 3.1/3.3 (Aug 2026) and Compound (Sep 2026); retired IDs
+  are removed from the cached list and a saved retired model moves to GPT-OSS 120B.
+- AI chat bar: removed the fade-out gradient that made the Save/Remove/Models buttons look disabled.

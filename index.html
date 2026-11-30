@@ -2033,6 +2033,10 @@ html#mbs#mbs .habitsDoneH .hdIc svg, html#mbs#mbs .habitsDoneH .hdIc svg *{strok
 html#mbs#mbs .habitsDoneH .hdT{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:16px!important;color:var(--ink)!important}
 html#mbs#mbs .habitsDoneH .hdN{background:var(--ink)!important;color:var(--bg)!important;font-family:var(--mb-mono)!important;font-weight:700!important}
 html#mbs#mbs .habitsDoneH .hdChev, html#mbs#mbs .habitsDoneH .hdChev svg{color:var(--ink)!important;stroke:var(--ink)!important}
+html#mbs#mbs .aiComposer::before, html#mbs#mbs .aiComposer::after{display:none!important}
+html#mbs#mbs .aiComposer{background:var(--bg)!important;border-top:var(--mb-bw) solid var(--mb-edge)!important}
+html#mbs#mbs .aiCfgTitle{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:17px!important}
+html#mbs#mbs .aiCfgSub{font-family:var(--mb-mono)!important;font-size:11.5px!important}
 </style>
 </head>
 <body>
@@ -18204,6 +18208,24 @@ window.__HT_PRO__='productivity-suite-v2';
   function refreshQuiet(prov){ var key=keys()[prov]; if(!key&&prov!=='openrouter') return; fetchList(prov,key).then(function(list){ if(!list||!list.length) return; try{ uStore.setItem('ai_models_v2_'+prov,JSON.stringify({at:Date.now(),list:list})); }catch(e){} try{ if((el('aiProvider')||{}).value===prov) populateModels(prov); }catch(e){} }).catch(function(){}); }
   /* one-time: replace lists cached by the old, narrower fetch */
   try{ if(!uStore.getItem('ai_models_v3')){ uStore.setItem('ai_models_v3','1'); setTimeout(function(){ refreshQuiet(uStore.getItem('ai_provider')||'gemini'); },2500); } }catch(e){}
+})();
+
+/* ===== Groq built-in list: Groq retired Llama 4 Scout and Qwen3-32B (Jul 2026), Llama 3.x (Aug 2026) and
+   Compound (Sep 2026). Fallback list = current lineup; the live list replaces it after a refresh. ===== */
+(function(){
+  try{
+    if(typeof AI_PROVIDERS==='undefined'||!AI_PROVIDERS.groq) return;
+    var retired=/^(meta-llama\/llama-4-scout|meta-llama\/llama-4-maverick|qwen\/qwen3-32b|qwen\/qwen3\.6-27b|llama-3\.[13]-|groq\/compound|moonshotai\/kimi-k2|deepseek-r1-distill|gemma2-9b)/;
+    AI_PROVIDERS.groq.models=[
+      {id:'openai/gpt-oss-120b',label:'GPT-OSS 120B \u00b7 flagship \u00b7 free tier'},
+      {id:'openai/gpt-oss-20b',label:'GPT-OSS 20B \u00b7 fast \u00b7 free tier'},
+      {id:'qwen/qwen3.8-27b',label:'Qwen 3.8 27B \u00b7 free tier'}
+    ];
+    /* drop retired models from a cached Groq list; move a saved retired model to the recommended replacement */
+    var c=null; try{ c=JSON.parse(uStore.getItem('ai_models_v2_groq')||'null'); }catch(e){}
+    if(c&&c.list){ var kept=c.list.filter(function(m){ return !retired.test(m.id); }); if(kept.length!==c.list.length){ if(kept.length){ c.list=kept; uStore.setItem('ai_models_v2_groq',JSON.stringify(c)); } else uStore.removeItem('ai_models_v2_groq'); } }
+    if((uStore.getItem('ai_provider')||'')==='groq'){ var m=uStore.getItem('ai_model')||''; if(retired.test(m)){ uStore.setItem('ai_model','openai/gpt-oss-120b'); try{ syncAiCfgToNative(); }catch(e){} } }
+  }catch(e){}
 })();
 </script>
 </body>
