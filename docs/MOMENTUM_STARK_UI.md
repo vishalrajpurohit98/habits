@@ -29,3 +29,13 @@ Delete the `momentum-stark-ui` style and script blocks and the `id="mbs"` attrib
 
 ## Verified
 All 12 test suites pass (194/194), same as before the restyle.
+
+## QA pass (end-to-end)
+- Functional suites: 12/12 suites, 194/194 tests pass.
+- Random-tap crash test (300 actions): 0 JS errors.
+- Responsive layout at 360/390/430/768/1024/1280/1440 px: no overflow, every page renders.
+- Button alignment at 390/768/1280 px: 0 misaligned rows.
+- Accessibility audit (both themes, 27 screens): contrast problems 0 (the original had 4).
+- Fixed in this pass: journal reader Edit button invisible in dark mode; low-contrast day numbers in the
+  habit calendar; 10px Home captions; 8px lock icons; task checkboxes enlarged from 24px to 40px;
+  expense category/account buttons restyled as outlined chips.
