@@ -2037,6 +2037,18 @@ html#mbs#mbs .aiComposer::before, html#mbs#mbs .aiComposer::after{display:none!i
 html#mbs#mbs .aiComposer{background:var(--bg)!important;border-top:var(--mb-bw) solid var(--mb-edge)!important}
 html#mbs#mbs .aiCfgTitle{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:17px!important}
 html#mbs#mbs .aiCfgSub{font-family:var(--mb-mono)!important;font-size:11.5px!important}
+html#mbs#mbs .mbRemoved{display:none!important}
+html#mbs#mbs.mb-rm-vault [data-hm-qa="vault"], html#mbs#mbs.mb-rm-vault #pgVault, html#mbs#mbs.mb-rm-sleep .qaTile[data-qa="sleep"], html#mbs#mbs.mb-rm-sleep .hmG3t[data-hmg="sleep"], html#mbs#mbs.mb-rm-sleep #sleepGate{display:none!important}
+html#mbs#mbs #mbProg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+html#mbs#mbs #mbProg .mbProgBox{width:min(420px,100%);background:var(--card);color:var(--ink);border:var(--mb-bw) solid var(--mb-edge);box-shadow:6px 6px 0 var(--mb-edge);padding:20px}
+html#mbs#mbs #mbProg .mbProgT{font-family:var(--mb-display);text-transform:uppercase;font-weight:700;font-size:22px;letter-spacing:.01em}
+html#mbs#mbs #mbProg .mbProgS{font-family:var(--mb-mono);font-size:12px;color:var(--mut);margin:6px 0 14px;min-height:16px;word-break:break-word}
+html#mbs#mbs #mbProg .mbProgBar{height:14px;border:2px solid var(--mb-edge);background:var(--card)}
+html#mbs#mbs #mbProg .mbProgBar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+html#mbs#mbs #mbProg .mbProgBtns{display:flex;justify-content:flex-end;margin-top:16px}
+html#mbs#mbs #mbProg.err .mbProgT{color:var(--coral)}
+html#mbs#mbs #mbProg.err .mbProgBar i{background:var(--coral)}
+html#mbs#mbs #ptrInd{background:var(--ink)!important;color:var(--bg)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;font-family:var(--mb-mono)!important;text-transform:uppercase!important;font-size:11px!important;font-weight:700!important;letter-spacing:.05em!important}
 </style>
 </head>
 <body>
@@ -13588,7 +13600,7 @@ function tcMenuPlace(){
     var snap=null; if(keys && !/^delete_/.test(a)){ try{ snap={}; keys.forEach(function(k){ snap[k]=JSON.parse(JSON.stringify(state[k]===undefined?null:state[k])); }); }catch(e){ snap=null; } }
     var res=ex2.apply(this,arguments);
     if(res && res.ok){
-      if(typeof res.msg==='string' && /\?\s*$/.test(res.msg)) res.msg=LABEL[a]||'Done';
+      if(typeof res.msg==='string' && /\?\s*$/.test(res.msg) && !res.isQuery && !res.isClarify && LABEL[a]) res.msg=LABEL[a];
       if(!res.undo && snap) res.undo=function(){ Object.keys(snap).forEach(function(k){ if(snap[k]!==null) state[k]=snap[k]; }); persist({now:true}); };
     }
     return res;
@@ -18296,6 +18308,223 @@ window.__HT_PRO__='productivity-suite-v2';
   Object.keys(URLS).forEach(function(p){ if(AI_PROVIDERS[p]) AI_PROVIDERS[p].call=function(key,model,prompt,max,opts){ return oaCall(p,key,model,prompt,max,opts); }; });
   try{ window.openAICall=openAICall=function(url,key,model,prompt,max){ var p=Object.keys(URLS).find(function(k){ return URLS[k]===url; })||'groq'; return oaCall(p,key,model,prompt,max,{}); }; }catch(e){}
   window.__mbOaCall=oaCall;
+})();
+
+/* ===================== Removed features: Money, Sleep, Vault =====================
+   Hidden everywhere in the app and blocked for the AI. Existing data is kept untouched (and stays in backups). */
+var MB_REMOVED={money:true,sleep:true,vault:true};
+(function(){
+  var R=MB_REMOVED, root=document.documentElement;
+  Object.keys(R).forEach(function(k){ if(R[k]) root.classList.add('mb-rm-'+k); });
+  /* Money uses the app's own module switch: keep it off */
+  function moneyOff(){ try{ if(R.money&&typeof state!=='undefined'&&state&&state.set){ state.set.modules=state.set.modules||{}; if(state.set.modules.money!==false){ state.set.modules.money=false; try{ applyModules(); }catch(e){} } } }catch(e){} }
+  moneyOff(); setTimeout(moneyOff,0);
+  try{ if(typeof applyTheme==='function'){ var at=applyTheme; applyTheme=function(){ moneyOff(); return at.apply(this,arguments); }; } }catch(e){}
+  /* Sleep: no morning prompt, no sheet */
+  if(R.sleep){
+    try{ if(typeof sleepGateNeeded==='function') sleepGateNeeded=function(){ return false; }; }catch(e){}
+    try{ if(typeof showSleepGate==='function') showSleepGate=function(){}; }catch(e){}
+    try{ if(typeof openSleep==='function') openSleep=function(){}; }catch(e){}
+  }
+  /* Vault: page can't be opened */
+  try{ var st=showTab; showTab=function(id){ if(R.vault&&id==='pgVault'){ arguments[0]='pgToday'; } if(R.money&&id==='pgExp'){ arguments[0]='pgToday'; } return st.apply(this,arguments); }; }catch(e){}
+  /* sweep visible entry points that are built by script */
+  function sweep(){
+    try{
+      if(R.sleep){ document.querySelectorAll('.qaTile[data-qa="sleep"],.hmG3t[data-hmg="sleep"],[data-hm-qa="sleep"],[data-a="sleep"]').forEach(function(e){ e.classList.add('mbRemoved'); }); }
+      if(R.vault){ document.querySelectorAll('[data-hm-qa="vault"],[data-hm-go="tab:pgVault"],.qaTile[data-qa="vault"],#tabbar .tab[data-tab="pgVault"]').forEach(function(e){ e.classList.add('mbRemoved'); }); }
+      if(R.money){ var mm=document.getElementById('modMoney'); if(mm){ var row=mm.closest('.setRow'); if(row) row.classList.add('mbRemoved'); } }
+      /* suggestion rows / list rows that only point at a removed feature */
+      document.querySelectorAll('.hmNextRow,.uaiInsItem,.tdItem').forEach(function(e){ var t=e.textContent||''; if((R.sleep&&/\bsleep not logged|log (last night|your) sleep/i.test(t))) e.classList.add('mbRemoved'); });
+      /* Modules page copy */
+      document.querySelectorAll('#pgSet .setS').forEach(function(s){ if(/Habits, Journal, Mood, Sleep and Vault/.test(s.textContent)) s.textContent='Habits, Journal and Mood'; if(/protects the Journal and the Vault/.test(s.textContent)) s.textContent=s.textContent.replace(' and the Vault',''); });
+      document.querySelectorAll('#setCardGrid .setCard2').forEach(function(c){ var s=c.querySelector('.setCard2S,small,.sub'); if(s&&/Money, Tasks, Workouts/.test(s.textContent)) s.textContent='Tasks, Workouts on or off'; });
+    }catch(e){}
+  }
+  sweep(); setTimeout(sweep,400);
+  try{ var mo=new MutationObserver(function(){ clearTimeout(sweep._t); sweep._t=setTimeout(sweep,60); }); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  /* widget / notification shortcuts into removed features land on Home */
+  ['openExp','openExpFromWidget'].forEach(function(fn){ try{ if(R.money&&typeof window[fn]==='function') window[fn]=function(){ try{ toastN('Money has been removed from this app'); }catch(e){} }; }catch(e){} });
+})();
+
+/* ===================== AI conversation fixes =====================
+   1. A reply that ends in "?" was replaced by "Done" (an old patch meant for "Add habit X?" confirmations
+      also hit questions and greetings: "Hello" -> "Hi! How can I help?" -> "Done").
+   2. A friendly reply the model labelled e.g. "greet" or "chat" showed "Unsupported AI action."
+   3. An empty answer showed "Done".
+   4. Removed features (Money, Sleep, Vault) are refused politely and kept out of the AI's context. */
+(function(){
+  if(typeof executeAction!=='function') return;
+  var R=(typeof MB_REMOVED!=='undefined')?MB_REMOVED:{};
+  var ex=executeAction;
+  function removedMsg(a){
+    if(R.money&&/expense|income|transaction|transfer|budget|account|bill|card|money/.test(a)) return 'Money tracking isn\u2019t part of this app any more.';
+    if(R.sleep&&/sleep/.test(a)) return 'Sleep tracking isn\u2019t part of this app any more.';
+    if(R.vault&&/vault/.test(a)) return 'The Vault isn\u2019t part of this app any more.';
+    return '';
+  }
+  executeAction=function(r){
+    var a=String((r&&r.action)||''), m=String((r&&(r.message||r.msg))||'').trim();
+    var rm=removedMsg(a); if(rm) return {ok:0,msg:rm,isClarify:1};
+    var res=ex.apply(this,arguments);
+    if(res&&res.isQuery){ res.msg=m||'Sorry \u2014 I didn\u2019t get an answer for that. Could you ask again?'; return res; }
+    if(res&&res.ok===0&&/^Unsupported AI action/.test(res.msg||'')&&m) return {ok:1,isQuery:1,msg:m};
+    if(res&&res.ok&&res.msg==='Done'&&m&&!/\?\s*$/.test(m)) res.msg=m;
+    return res;
+  };
+  /* keep removed features out of what the AI sees and can offer */
+  if(typeof uaiPrompt==='function'){
+    var up=uaiPrompt;
+    uaiPrompt=function(text,ctx){
+      var p=up.apply(this,arguments);
+      try{
+        if(R.money) p=p.replace(/Expenses\/Transactions,\s*/g,'');
+        if(R.sleep) p=p.replace(/,\s*Sleep(?=,)/g,'').replace(/SLEEP \(last 7\):\n(?:  [^\n]*\n)*/g,'');
+        var gone=[R.money&&'money/expenses/budgets/accounts',R.sleep&&'sleep tracking',R.vault&&'the Vault'].filter(Boolean);
+        if(gone.length) p=p.replace(/\n\nUser: /,'\n\nREMOVED FEATURES: '+gone.join(', ')+' are not part of this app. If asked about them, say so briefly and offer what you can do instead. Never return actions for them.\n\nUser: ');
+        p=p.replace(/\n\nUser: /,'\n\nSMALL TALK: For greetings, thanks or chit-chat, reply with {"action":"query","message":"<a short friendly reply>"}.\n\nUser: ');
+      }catch(e){}
+      return p;
+    };
+  }
+  if(typeof buildDataContext==='function'&&(R.money||R.sleep)){
+    var bdc=buildDataContext;
+    buildDataContext=function(){
+      var s=bdc.apply(this,arguments);
+      try{
+        var lines=String(s).split('\n'), out=[], skip=false;
+        for(var i=0;i<lines.length;i++){
+          var L=lines[i], head=/^[A-Z][A-Z &\/()0-9,'-]{2,}:/.test(L);
+          if(head) skip=(R.sleep&&/^SLEEP/.test(L))||(R.money&&/^(EXPENSES|TRANSACTIONS|MONEY|ACCOUNTS|BUDGETS|SPENDING|BILLS|CREDIT)/.test(L));
+          if(!skip) out.push(L);
+        }
+        return out.join('\n');
+      }catch(e){ return s; }
+    };
+  }
+})();
+
+/* ===================== Backup with progress (no more crash) =====================
+   The old backup loaded every journal photo at once, copied the whole backup several times in memory and
+   handed one giant string to Android. Now photos are read one at a time, the file is written in pieces
+   (Android: the app's chunked save; browser: a Blob), and a progress panel shows each step. Same file format. */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function panel(title){
+    var p=el('mbProg'); if(p) p.remove();
+    p=document.createElement('div'); p.id='mbProg'; p.setAttribute('role','dialog'); p.setAttribute('aria-live','polite');
+    p.innerHTML='<div class="mbProgBox"><div class="mbProgT"></div><div class="mbProgS"></div><div class="mbProgBar"><i></i></div><div class="mbProgBtns"><button type="button" class="sbtn" data-x>Cancel</button></div></div>';
+    document.body.appendChild(p);
+    var api={cancelled:false,
+      set:function(t,s,f){ p.querySelector('.mbProgT').textContent=t; p.querySelector('.mbProgS').textContent=s||''; p.querySelector('.mbProgBar i').style.width=Math.round(Math.max(0,Math.min(1,f||0))*100)+'%'; },
+      done:function(t,s){ api.set(t,s,1); var b=p.querySelector('[data-x]'); b.textContent='Close'; b.classList.add('acc'); api.finished=true; },
+      close:function(){ p.remove(); }};
+    p.querySelector('[data-x]').addEventListener('click',function(){ if(api.finished) api.close(); else { api.cancelled=true; api.set('Cancelling\u2026','',0); } });
+    api.set(title,'',0.02); return api;
+  }
+  function tick(){ return new Promise(function(r){ setTimeout(r,0); }); }
+  window.mbDownload=function(name,mime,parts){ var blob=new Blob(parts,{type:mime}); var url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },4000); return true; };
+  function utf8b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+  function photoIdsOf(entries){ var ids={}; (entries||[]).forEach(function(e){ (e&&e.photos||[]).forEach(function(p){ if(/^ph[a-z0-9]+$/.test(p)) ids[p]=1; }); }); return Object.keys(ids); }
+  function mb(n){ return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'; }
+  /* writes the backup through write(str); returns {photos,bytes} */
+  function writeBackup(write,prog){
+    var st=stateForStorage(), base=JSON.stringify(st), ids=photoIdsOf(st.jr||state.jr), n=0, bytes=base.length;
+    prog.set('Preparing backup','Your data'+(ids.length?' \u00b7 '+ids.length+' photo'+(ids.length===1?'':'s')+' to add':''),0.05);
+    if(!ids.length||typeof PhotoDB==='undefined') return Promise.resolve(write(base)).then(function(){ return {photos:0,bytes:bytes}; });
+    var head=base==='{}'?'{"_photos":{':base.replace(/\}\s*$/,'')+',"_photos":{';
+    var p=Promise.resolve(write(head)), first=true;
+    ids.forEach(function(id,i){
+      p=p.then(function(){ if(prog.cancelled) throw new Error('cancelled'); return PhotoDB.get(id).catch(function(){ return null; }); })
+        .then(function(v){
+          prog.set('Adding journal photos','Photo '+(i+1)+' of '+ids.length+' \u00b7 '+mb(bytes),0.05+0.85*((i+1)/ids.length));
+          if(v&&/^data:image\//.test(v)){ var part=(first?'':',')+JSON.stringify(id)+':'+JSON.stringify(v); first=false; n++; bytes+=part.length; return Promise.resolve(write(part)).then(tick); }
+          return tick();
+        });
+    });
+    return p.then(function(){ return Promise.resolve(write('}}')); }).then(function(){ return {photos:n,bytes:bytes}; });
+  }
+  function slices(s,size){ var out=[]; for(var i=0;i<s.length;){ var j=Math.min(s.length,i+size); var c=s.charCodeAt(j-1); if(j<s.length&&c>=0xD800&&c<=0xDBFF) j--; out.push(s.slice(i,j)); i=j; } return out; }
+  function saveBackup(share){
+    var name='momentum-backup-'+today()+'.json', prog=panel(share?'Preparing backup to share':'Preparing backup');
+    var N=(typeof nat!=='undefined'&&nat)?nat:null;
+    var chunked=!share&&N&&typeof N.saveChunkBegin==='function', cid=null, parts=[];
+    var write=chunked
+      ? function(s){ slices(s,393216).forEach(function(x){ if(!N.saveChunkAppend(cid,utf8b64(x))) throw new Error('write failed'); }); }
+      : function(s){ parts.push(s); };
+    var done=function(r,where){ prog.done('Backup '+(share?'ready':'saved'),(where?where+' \u00b7 ':'')+r.photos+' photo'+(r.photos===1?'':'s')+' \u00b7 '+mb(r.bytes)); };
+    return Promise.resolve().then(tick).then(function(){
+      if(chunked){ cid=N.saveChunkBegin(name); if(!cid) throw new Error('could not start the file'); }
+      return writeBackup(write,prog);
+    }).then(function(r){
+      prog.set(share?'Opening share':'Saving file','Almost done\u2026',0.95);
+      return tick().then(function(){
+        if(chunked){ var path=N.saveChunkEnd(cid,name,'application/json'); if(!path) throw new Error('the file could not be saved'); done(r,'Saved to '+path); return; }
+        if(N&&!share&&typeof N.saveFile==='function'){ var path2=N.saveFile(name,'application/json',utf8b64(parts.join(''))); parts=null; if(!path2) throw new Error('the file could not be saved'); done(r,'Saved to '+path2); return; }
+        if(N&&share&&typeof N.shareFile==='function'){ N.shareFile(name,'application/json',utf8b64(parts.join(''))); parts=null; done(r,''); return; }
+        if(share&&navigator.canShare&&typeof File!=='undefined'){ var f=new File(parts,name,{type:'application/json'}); if(navigator.canShare({files:[f]})){ parts=null; return navigator.share({files:[f],title:'Momentum backup'}).then(function(){ done(r,''); },function(){ prog.close(); }); } }
+        window.mbDownload(name,'application/json',parts); parts=null;
+        done(r,'Downloading '+name);
+      });
+    }).catch(function(e){
+      if(chunked&&cid){ try{ N.saveChunkEnd(cid,'',''); }catch(x){} }
+      if(e&&e.message==='cancelled'){ prog.close(); try{ toastN('Backup cancelled'); }catch(x){} return; }
+      prog.done('Backup failed',(e&&e.message?e.message:'Something went wrong')+'. Your data is safe \u2014 nothing was changed.');
+      var p=el('mbProg'); if(p) p.classList.add('err');
+    });
+  }
+  /* Excel: build after the progress panel is on screen, with errors shown */
+  function saveXlsx(share){
+    var prog=panel(share?'Preparing workbook to share':'Preparing workbook'); var N=(typeof nat!=='undefined'&&nat)?nat:null;
+    var name='momentum-'+today()+'.xlsx', mime=(typeof XMIME!=='undefined'?XMIME:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    function go(){
+      prog.set('Building workbook','Habits, tasks, journal and more\u2026',0.4);
+      setTimeout(function(){
+        try{
+          var b64=buildXlsx(); prog.set('Saving file','',0.9);
+          if(N&&!share){ var p=N.saveFile(name,mime,b64); if(!p) throw new Error('the file could not be saved'); prog.done('Workbook saved','Saved to '+p); return; }
+          if(N&&share){ N.shareFile(name,mime,b64); prog.done('Workbook ready',''); return; }
+          var bin=atob(b64), arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+          if(share&&navigator.canShare&&typeof File!=='undefined'){ var f=new File([arr],name,{type:mime}); if(navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Momentum workbook'}).then(function(){ prog.done('Workbook shared',''); },function(){ prog.close(); }); return; } }
+          window.mbDownload(name,mime,[arr]);
+          prog.done('Workbook ready','Downloading '+name);
+        }catch(e){ prog.done('Export failed',(e&&e.message||'Something went wrong')+'.'); var p2=el('mbProg'); if(p2) p2.classList.add('err'); }
+      },60);
+    }
+    if(typeof XLSX==='undefined'&&typeof ensureXlsx==='function'){ prog.set('Loading Excel tools','',0.15); ensureXlsx(go); } else go();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('#btnBk,#btnDrive,#btnXlsx,#btnXlsxShare'); if(!b) return;
+    e.stopPropagation(); e.preventDefault();
+    if(b.id==='btnBk') saveBackup(false); else if(b.id==='btnDrive') saveBackup(true);
+    else saveXlsx(b.id==='btnXlsxShare');
+  },true);
+  window.__mbSaveBackup=saveBackup;
+})();
+
+/* AI: rewrite actions for removed features at the moment the reply is read, before the app checks them for
+   missing details (otherwise "I spent 200 on coffee" asked "How much was the expense?" and stored it as pending). */
+(function(){
+  if(typeof aiExtractJson!=='function') return;
+  var R=(typeof MB_REMOVED!=='undefined')?MB_REMOVED:{};
+  function gone(a){ a=String(a||'');
+    if(R.money&&/expense|income|transaction|transfer|budget|account|bill|card|money/.test(a)) return 'Money tracking isn\u2019t part of this app any more \u2014 I can help with habits, tasks, your journal, mood and workouts.';
+    if(R.sleep&&/sleep/.test(a)) return 'Sleep tracking isn\u2019t part of this app any more \u2014 I can help with habits, tasks, your journal, mood and workouts.';
+    if(R.vault&&/vault/.test(a)) return 'The Vault isn\u2019t part of this app any more.';
+    return ''; }
+  var ej=aiExtractJson;
+  aiExtractJson=function(raw){
+    var o=ej.apply(this,arguments); if(!o||typeof o!=='object') return o;
+    try{
+      if(Array.isArray(o.actions)){
+        var keep=o.actions.filter(function(x){ return !(x&&gone(x.action)); });
+        if(!keep.length){ var m=gone(o.actions[0]&&o.actions[0].action); return {action:'query',message:m}; }
+        if(keep.length!==o.actions.length) o.actions=keep;
+      } else if(o.action&&gone(o.action)){ return {action:'query',message:gone(o.action)}; }
+    }catch(e){}
+    return o;
+  };
+  try{ var pa=JSON.parse(uStore.getItem('uai_pending_action_v1')||'null'); if(pa&&gone(pa.action)) uStore.removeItem('uai_pending_action_v1'); }catch(e){}
 })();
 </script>
 </body>

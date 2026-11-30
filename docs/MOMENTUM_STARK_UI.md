@@ -70,3 +70,15 @@ All 12 test suites pass (194/194), same as before the restyle.
   switch when a model is retired, and readable errors instead of a blank reply.
 - Habits: tapping a day in a card's 7-day strip ticks/unticks that day again (build 84 had redrawn the
   strip without its tap action, so taps only opened the detail sheet).
+
+## Money, Sleep and Vault removed; AI conversation fixed; backup with progress
+- Removed from the app: Money (tab, Create menu, Home tiles, Insights tab, Settings, reminders), Sleep (morning
+  prompt, tiles, sheet, suggestion) and Vault (Spaces tile, page). Existing data is kept and stays in backups.
+  The AI declines money/sleep/vault requests and they are left out of its context.
+- AI conversation: "Hello" answered "Done" (a build-69 patch replaced any reply ending in "?"); friendly
+  replies labelled e.g. "greet" showed "Unsupported AI action."; empty answers showed "Done". All fixed;
+  small-talk rule added to the prompt.
+- Full backup: photos are read one at a time and the file is written in pieces (Android chunked save /
+  browser Blob) with a progress panel and readable errors. Same file format (verified byte-identical).
+  Excel export shows progress too; Share works in the browser.
+- Tests: Money suite replaced by removal checks (RM-01..07); core/newfeat/secdata updated. 157/157 pass.

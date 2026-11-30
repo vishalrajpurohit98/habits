@@ -44,3 +44,6 @@ CASES=[
  ('NAT-08','Android','Widget data carries the Modules setting',"(async()=>{state.set.modules={money:false,tasks:true,workouts:true};persist({now:true});await T.w(1200);const s=JSON.parse(JSON.stringify(stateForStorage()));state.set.modules={money:true,tasks:true,workouts:true};persist();return T.ok(s.set.modules.money===false,'modules in saved state: '+JSON.stringify(s.set.modules))})()"),
  ('UX-01','UI','Section titles are Momentum label chips; compact title bar appears on scroll',"(async()=>{homeMoment=()=>'day';showTab('pgToday');renderHome();await T.w(300);const t=T.q('#homeOverview .sectLbl');const cs=getComputedStyle(t);document.getElementById('app').scrollTop=600;window.scrollTo(0,600);await T.w(500);const bar=T.q('#ds2Top');return T.ok(cs.textTransform==='uppercase'&&parseFloat(cs.fontSize)>=11&&bar&&bar.classList.contains('on'),cs.textTransform+' '+cs.fontSize+' bar '+(bar&&bar.classList.contains('on')))})()"),
 ]
+
+# Money was removed from the app: its bill, card and category tests no longer apply
+CASES=[c for c in CASES if c[0] not in ('BILL-01','BILL-02','BILL-03','BILL-04','CC-03','CC-04','MON-16','MON-17')]
