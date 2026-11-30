@@ -82,3 +82,13 @@ All 12 test suites pass (194/194), same as before the restyle.
   browser Blob) with a progress panel and readable errors. Same file format (verified byte-identical).
   Excel export shows progress too; Share works in the browser.
 - Tests: Money suite replaced by removal checks (RM-01..07); core/newfeat/secdata updated. 157/157 pass.
+
+## Done today fixed; Tasks removed; Money and Sleep history deleted
+- Habits › Done today: the organiser (build 94) re-appended the group and its cards on every run, which
+  triggered itself again (~270 DOM moves a second). Real clicks (100-200 ms) landed on moving nodes, so the
+  header would not collapse and ticked habits could not be unticked. It now only moves what is out of place
+  (0 DOM changes when idle).
+- Tasks removed like Money (tab, Create, Spaces, Today tile, Top 3, Modules, AI). Existing tasks are kept.
+- Past Money (transactions, accounts/cards, bills, budgets) and Sleep records are deleted, on load and
+  before every save, so a cloud sync cannot bring them back.
+- Tests: Tasks suite replaced by removal checks (TRM-01..04); core/ai/newfeat/edge/money updated. 145/145.
