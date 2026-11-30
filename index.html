@@ -14273,7 +14273,7 @@ function ccPay(id){
   function wk7(h){ var letters=['S','M','T','W','T','F','S'], t=new Date(), out='';
     for(var i=6;i>=0;i--){ var d=addDays(t,-i), ds=fmt(d), due=dueOn(h,d), done=isDone(h,ds), froz=isFroz(h,ds), part=!done&&!froz&&val(h,ds)>0;
       var cls='wd'+(done?' done':froz?' froz':part?' part':due?' due':' off')+(i===0?' today':'');
-      out+='<div class="'+cls+'" title="'+esc(ds)+'"><span class="wl">'+letters[d.getDay()]+'</span><span class="wc">'+(done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':froz?'\u2744':'')+'</span></div>'; }
+      out+='<div class="'+cls+'" title="'+esc(ds)+'" data-act="day" data-date="'+esc(ds)+'" role="button" aria-label="'+esc(ds)+(done?' done':'')+'"><span class="wl">'+letters[d.getDay()]+'</span><span class="wc">'+(done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':froz?'\u2744':'')+'</span></div>'; }
     return '<div class="wk7" style="--hc:'+h.color+'" aria-label="Last 7 days">'+out+'</div>'; }
   setTimeout(function(){ if(typeof ribbon==='function'){ window.ribbon=ribbon=wk7; try{ if(typeof renderToday==='function'&&document.querySelector('.page.on')&&document.querySelector('.page.on').id==='pgHabits') renderToday(); }catch(e){} } },0);
 })();
@@ -18226,6 +18226,76 @@ window.__HT_PRO__='productivity-suite-v2';
     if(c&&c.list){ var kept=c.list.filter(function(m){ return !retired.test(m.id); }); if(kept.length!==c.list.length){ if(kept.length){ c.list=kept; uStore.setItem('ai_models_v2_groq',JSON.stringify(c)); } else uStore.removeItem('ai_models_v2_groq'); } }
     if((uStore.getItem('ai_provider')||'')==='groq'){ var m=uStore.getItem('ai_model')||''; if(retired.test(m)){ uStore.setItem('ai_model','openai/gpt-oss-120b'); try{ syncAiCfgToNative(); }catch(e){} } }
   }catch(e){}
+})();
+
+/* ===== AI request layer (rebuilt) for OpenAI-compatible providers: Groq, Mistral, Cerebras, OpenRouter, xAI =====
+   Groq's current models (GPT-OSS 120B/20B, Qwen 3.8) are reasoning models: their thinking counts against the
+   token limit, and GPT-OSS reasons at a high effort by default. The old call sent no reasoning settings and a
+   300-1500 token limit, so answers came back empty or cut off. */
+(function(){
+  if(typeof AI_PROVIDERS==='undefined'||typeof aiFetch!=='function') return;
+  var URLS={groq:'https://api.groq.com/openai/v1/chat/completions',mistral:'https://api.mistral.ai/v1/chat/completions',
+    cerebras:'https://api.cerebras.ai/v1/chat/completions',openrouter:'https://openrouter.ai/api/v1/chat/completions',grok:'https://api.x.ai/v1/chat/completions'};
+  function isReasoning(model){ return /gpt-oss|qwen|deepseek-r1|reason|thinking|magistral|qwq|grok-[3-9]-mini|minimax-m|kimi-k[2-9]-thinking/i.test(model); }
+  function body(prov,model,prompt,max,opts,level,budgetBoost){ var lean=level>=2;
+    var b={model:model,messages:[{role:'user',content:prompt}]};
+    var reasoning=isReasoning(model), budget=(max||300)+(reasoning?(opts.think?3000:1200):0)+(budgetBoost||0);
+    if(prov==='groq') b.max_completion_tokens=budget; else b.max_tokens=budget;
+    if(!lean){
+      if(prov==='groq'&&/gpt-oss/i.test(model)){ b.reasoning_effort=opts.think?'medium':'low'; b.include_reasoning=false; }
+      else if(prov==='groq'&&/qwen/i.test(model)){ b.reasoning_effort=opts.think?'default':'none'; b.reasoning_format='hidden'; }
+      if(level===0 && opts.json && /groq|mistral|cerebras|openrouter|grok/.test(prov)) b.response_format={type:'json_object'};
+    }
+    return b;
+  }
+  function clean(t){
+    if(Array.isArray(t)) t=t.map(function(p){ return (p&&(p.text||p.content))||''; }).join('');
+    t=String(t||'');
+    t=t.replace(/<think>[\s\S]*?<\/think>/gi,'');          /* inline thinking */
+    if(/<\/think>/i.test(t)) t=t.slice(t.toLowerCase().lastIndexOf('</think>')+8); /* unterminated opening */
+    if(/^\s*<think>/i.test(t)) t='';                         /* thinking only, no answer */
+    return t.trim();
+  }
+  function oaCall(prov,key,model,prompt,max,opts){
+    opts=opts||{}; var url=URLS[prov];
+    var headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
+    if(prov==='openrouter'){ headers['HTTP-Referer']=location.origin||'https://momentum.app'; headers['X-Title']='Momentum'; }
+    var timeout=opts.think?70000:50000;
+    function send(level,boost){
+      return aiFetch(url,{method:'POST',headers:headers,body:JSON.stringify(body(prov,model,prompt,max,opts,level,boost))},timeout)
+        .then(function(r){
+          if(r.ok) return r.json();
+          if(level<2&&(r.status===400||r.status===422)){
+            return r.clone().text().then(function(t){
+              if(/decommission|does not exist|model_not_found|not found|no longer supported/i.test(t)) return aiHttpError(r);
+              return send(level+1,boost);   /* an option was rejected: drop JSON mode, then all extras */
+            });
+          }
+          return aiHttpError(r);
+        });
+    }
+    function read(d){ var ch=d&&d.choices&&d.choices[0], m=(ch&&ch.message)||{}; return {text:clean(m.content), finish:ch&&ch.finish_reason}; }
+    var first=send(0,0).then(function(d){
+      var r=read(d); if(r.text) return r.text;
+      if(r.finish==='length') return send(0,4000).then(function(d2){ var r2=read(d2); if(r2.text) return r2.text;
+        throw new Error('The model ran out of room while thinking. Try again, or choose a faster model in AI settings.'); });
+      throw new Error('The AI returned an empty reply. Please try again.');
+    });
+    /* retired model: switch to the provider's first current model once */
+    return first.catch(function(err){
+      var msg=String(err&&err.message||''), P=AI_PROVIDERS[prov];
+      var list=(typeof aiModelsFor==='function'?aiModelsFor(prov):(P&&P.models))||[], def=list[0]&&list[0].id;
+      if(!opts._switched && def && def!==model && (err&&(err.status===404||err.status===400)) && /decommission|does not exist|model_not_found|not found|no longer supported|Model not found/i.test(msg)){
+        try{ uStore.setItem('ai_model',def); syncAiCfgToNative(); }catch(e){}
+        try{ toastN('AI model '+model+' was retired \u2014 switched to '+def); }catch(e){}
+        var o2={}; for(var k in opts) o2[k]=opts[k]; o2._switched=true; return oaCall(prov,key,def,prompt,max,o2);
+      }
+      throw err;
+    });
+  }
+  Object.keys(URLS).forEach(function(p){ if(AI_PROVIDERS[p]) AI_PROVIDERS[p].call=function(key,model,prompt,max,opts){ return oaCall(p,key,model,prompt,max,opts); }; });
+  try{ window.openAICall=openAICall=function(url,key,model,prompt,max){ var p=Object.keys(URLS).find(function(k){ return URLS[k]===url; })||'groq'; return oaCall(p,key,model,prompt,max,{}); }; }catch(e){}
+  window.__mbOaCall=oaCall;
 })();
 </script>
 </body>

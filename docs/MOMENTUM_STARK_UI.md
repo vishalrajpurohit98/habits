@@ -59,3 +59,14 @@ All 12 test suites pass (194/194), same as before the restyle.
   down Llama 4 Scout and Qwen3-32B (Jul 2026), Llama 3.1/3.3 (Aug 2026) and Compound (Sep 2026); retired IDs
   are removed from the cached list and a saved retired model moves to GPT-OSS 120B.
 - AI chat bar: removed the fade-out gradient that made the Save/Remove/Models buttons look disabled.
+
+## AI request layer rebuilt; habit week strip tappable
+- Groq / Mistral / Cerebras / OpenRouter / xAI calls rebuilt. Groq's current models are reasoning models
+  (GPT-OSS reasons at a high effort by default; Qwen 3.8 emits <think> text) and the old call sent no
+  reasoning settings with a 300-2200 token limit, so replies came back empty (a blank chat bubble).
+  Now: reasoning_effort low/medium (GPT-OSS) or none/default (Qwen) with hidden reasoning, extra token
+  budget for thinking, max_completion_tokens on Groq, JSON mode for actions, <think> text stripped,
+  retry without an option a provider rejects, retry with more room when a reply is cut off, automatic
+  switch when a model is retired, and readable errors instead of a blank reply.
+- Habits: tapping a day in a card's 7-day strip ticks/unticks that day again (build 84 had redrawn the
+  strip without its tap action, so taps only opened the detail sheet).
