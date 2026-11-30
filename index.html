@@ -1852,9 +1852,10 @@ html#mbs#mbs .inp, html#mbs#mbs input.inp, html#mbs#mbs select.inp, html#mbs#mbs
 html#mbs#mbs .inp:focus, html#mbs#mbs .uaiInp:focus{outline:3px solid var(--amber)!important;outline-offset:1px}
 html#mbs#mbs .inp::placeholder{color:var(--mut)!important;font-family:var(--mb-mono);font-size:.9em;text-transform:uppercase!important}
 html#mbs#mbs .tog{border:2px solid var(--mb-edge)!important;background:var(--card)!important}
-html#mbs#mbs .tog::after, html#mbs#mbs .tog::before{background:var(--ink)!important;box-shadow:none!important}
+html#mbs#mbs .tog::before{background:transparent!important;box-shadow:none!important;border:0!important}
+html#mbs#mbs .tog::after{background:var(--ink)!important;box-shadow:none!important}
 html#mbs#mbs .tog.on{background:var(--ink)!important}
-html#mbs#mbs .tog.on::after, html#mbs#mbs .tog.on::before{background:var(--bg)!important}
+html#mbs#mbs .tog.on::after{background:var(--bg)!important}
 html#mbs#mbs .sheet, html#mbs#mbs .paneSheet, html#mbs#mbs .materialActionSheet{background:var(--card)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:var(--mb-shadow)!important}
 html#mbs#mbs .grab{background:var(--ink)!important;height:4px!important;width:44px!important}
 html#mbs#mbs .snack, html#mbs#mbs #toast, html#mbs#mbs .toast{background:var(--ink)!important;color:var(--bg)!important;border:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:4px 4px 0 var(--amber)!important;
@@ -2008,6 +2009,30 @@ html#mbs#mbs .lock{font-size:11px!important}
 html#mbs#mbs .taskCheck{width:40px!important;height:40px!important;min-width:40px!important;margin:-8px 6px -8px -4px!important;position:relative}
 html#mbs#mbs #expCatGrid button, html#mbs#mbs #expSubGrid button, html#mbs#mbs #expAcctGrid button, html#mbs#mbs #expToGrid button{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:none!important;font-weight:600!important}
 html#mbs#mbs #expCatGrid button.sel, html#mbs#mbs #expSubGrid button.sel, html#mbs#mbs #expAcctGrid button.sel, html#mbs#mbs #expToGrid button.sel{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs #pgSet input[type=checkbox]:not(.vh):not([hidden]){-webkit-appearance:none!important;appearance:none!important;width:48px!important;height:28px!important;flex:0 0 48px;
+  border:2px solid var(--mb-edge)!important;background:var(--card) linear-gradient(var(--ink),var(--ink)) no-repeat 3px 50%/18px 18px!important;cursor:pointer;margin:0;transition:background-position .15s}
+html#mbs#mbs #pgSet input[type=checkbox]:not(.vh):not([hidden]):checked{background:var(--ink) linear-gradient(var(--bg),var(--bg)) no-repeat calc(100% - 3px) 50%/18px 18px!important}
+html#mbs#mbs .setBackBar{align-items:center!important;gap:12px!important;margin-bottom:14px!important}
+html#mbs#mbs .setBackBtn{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;
+  font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:600!important;letter-spacing:.03em!important;padding:8px 12px!important;min-height:40px}
+html#mbs#mbs .setBackTitle{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:22px!important;letter-spacing:0!important;color:var(--ink)!important}
+html#mbs#mbs #pgSet input[type=time], html#mbs#mbs .sheet input[type=time]{min-width:140px!important;padding:8px 10px!important;font-family:var(--mb-mono)!important}
+html#mbs#mbs .setRow:has(.remJrMode){flex-wrap:wrap!important;row-gap:10px}
+html#mbs#mbs .setRow:has(.remJrMode) > .setInfo{flex:1 1 100%!important;min-width:100%}
+html#mbs#mbs.font-apple{--mb-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;--mb-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html#mbs#mbs.font-google{--mb-display:"Google Sans","Product Sans",Roboto,"Plus Jakarta Sans",sans-serif}
+html#mbs#mbs.font-space{--mb-display:"Space Grotesk","Plus Jakarta Sans",sans-serif}
+html#mbs#mbs.font-bricolage{--mb-display:"Bricolage","Plus Jakarta Sans",sans-serif}
+html#mbs#mbs.font-serif{--mb-display:"Fraunces",Georgia,serif}
+html#mbs#mbs.font-system{--mb-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mb-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html#mbs#mbs #ds2Top{background:var(--card)!important;border-bottom:var(--mb-bw) solid var(--mb-edge)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html#mbs#mbs #ds2Top span{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;letter-spacing:.02em!important;color:var(--ink)!important}
+html#mbs#mbs .habitsDoneH{background:var(--card)!important;border:2px solid var(--mb-edge)!important;box-shadow:var(--mb-shadow-sm)!important;padding:10px 12px!important;width:100%;margin:6px 0 14px!important}
+html#mbs#mbs .habitsDoneH .hdIc{background:var(--ink)!important;color:var(--bg)!important}
+html#mbs#mbs .habitsDoneH .hdIc svg, html#mbs#mbs .habitsDoneH .hdIc svg *{stroke:var(--bg)!important}
+html#mbs#mbs .habitsDoneH .hdT{font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:16px!important;color:var(--ink)!important}
+html#mbs#mbs .habitsDoneH .hdN{background:var(--ink)!important;color:var(--bg)!important;font-family:var(--mb-mono)!important;font-weight:700!important}
+html#mbs#mbs .habitsDoneH .hdChev, html#mbs#mbs .habitsDoneH .hdChev svg{color:var(--ink)!important;stroke:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -18082,6 +18107,103 @@ window.__HT_PRO__='productivity-suite-v2';
       applyTheme();
     }
   }catch(e){}
+})();
+
+/* ===== Habits: keep "Done today" open by default so a ticked habit stays visible and can be unticked ===== */
+(function(){
+  function doneOpenDefault(){ try{ if(typeof state!=='undefined'&&state&&state.set&&state.set.habitsDoneOpen===undefined) state.set.habitsDoneOpen=true; }catch(e){} }
+  doneOpenDefault();
+  try{ if(typeof applyTheme==='function'){ var at=applyTheme; applyTheme=function(){ doneOpenDefault(); return at.apply(this,arguments); }; } }catch(e){}
+  try{ var b=document.getElementById('habitsDone'); if(b&&state.set.habitsDoneOpen&&!b.classList.contains('open')) b.classList.add('open'); }catch(e){}
+})();
+
+/* ===== AI: per-provider API keys + model lists that really refresh ===== */
+(function(){
+  if(typeof AI_PROVIDERS==='undefined'||typeof uStore==='undefined') return;
+  var KEYS='ai_keys_v1';
+  function keys(){ try{ return JSON.parse(uStore.getItem(KEYS)||'{}')||{}; }catch(e){ return {}; } }
+  function saveKeys(m){ try{ uStore.setItem(KEYS,JSON.stringify(m)); }catch(e){} }
+  function el(id){ return document.getElementById(id); }
+  function status(html){ var s=el('aiStatus'); if(s) s.innerHTML=html; }
+  function esc2(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  /* the key already saved belongs to the provider it was saved with */
+  (function migrate(){ var m=keys(), k=uStore.getItem('ai_key'), p=uStore.getItem('ai_provider')||'gemini'; if(k&&!m[p]){ m[p]=k; saveKeys(m); } })();
+
+  /* fuller, current model lists (newest first) */
+  function ver(id){ var m=String(id).match(/^gemini-(\d+(?:\.\d+)?)/); return m?parseFloat(m[1]):0; }
+  function geminiAll(key){
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':key}})
+      .then(function(r){ if(!r.ok) throw new Error(r.status===400||r.status===401||r.status===403?'the API key was rejected (HTTP '+r.status+')':'HTTP '+r.status); return r.json(); })
+      .then(function(d){
+        var ms=(d.models||[]).filter(function(m){ return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0; })
+          .map(function(m){ return {id:String(m.name||'').replace(/^models\//,''),dn:m.displayName||''}; })
+          .filter(function(m){ return /^gemini-/.test(m.id) && !/embed|image|imagen|tts|audio|live|robotics|computer-use|aqa|veo|learnlm/i.test(m.id); });
+        var rank=function(id){ return /-latest$/.test(id)?0:1; };
+        var fam=function(id){ return /flash-lite/.test(id)?1:/flash/.test(id)?0:/pro/.test(id)?2:3; };
+        ms.sort(function(a,b){ return rank(a.id)-rank(b.id) || ver(b.id)-ver(a.id) || fam(a.id)-fam(b.id) || (/preview|exp/.test(a.id)?1:0)-(/preview|exp/.test(b.id)?1:0) || a.id.localeCompare(b.id); });
+        return ms.slice(0,24).map(function(m){
+          var tag=/-latest$/.test(m.id)?'latest':/preview|exp/.test(m.id)?'preview':'stable';
+          var tier=/pro/.test(m.id)?'paid / limited free':'free tier';
+          return {id:m.id,label:(m.dn||m.id)+' \u00b7 '+tag+' \u00b7 '+tier};
+        });
+      });
+  }
+  function groqAll(key){
+    return fetch('https://api.groq.com/openai/v1/models',{headers:{'Authorization':'Bearer '+key}})
+      .then(function(r){ if(!r.ok) throw new Error(r.status===401||r.status===403?'the API key was rejected (HTTP '+r.status+')':'HTTP '+r.status); return r.json(); })
+      .then(function(d){
+        return (d.data||[]).filter(function(m){ return m.active!==false && !/whisper|tts|guard|playai|orpheus|distil|safeguard|transcri|speech|embed/i.test(m.id); })
+          .sort(function(a,b){ return (b.created||0)-(a.created||0); }).slice(0,20)
+          .map(function(m){ return {id:m.id,label:m.id.replace(/^[^/]+\//,'')+(m.owned_by?' \u00b7 '+m.owned_by:'')+' \u00b7 free tier'}; });
+      });
+  }
+  if(typeof AI_FREE_FETCH!=='undefined'){ AI_FREE_FETCH.gemini=geminiAll; AI_FREE_FETCH.groq=groqAll; }
+
+  function fetchList(prov,key){
+    var f=(typeof AI_FREE_FETCH!=='undefined'&&AI_FREE_FETCH[prov])||(AI_PROVIDERS[prov]&&AI_PROVIDERS[prov].listModels&&function(k){ return AI_PROVIDERS[prov].listModels(k); });
+    if(!f) return Promise.reject(new Error('this provider has no live model list'));
+    return Promise.resolve(f(key));
+  }
+  function refresh(prov,btn){
+    var typed=(el('aiApiKey')&&el('aiApiKey').value.trim())||'';
+    var key=typed||keys()[prov]||(prov===(uStore.getItem('ai_provider')||'gemini')?uStore.getItem('ai_key'):'')||'';
+    var P=AI_PROVIDERS[prov]; if(!P) return;
+    if(!key&&prov!=='openrouter'){ status('Paste your '+esc2(P.name)+' API key first, then tap Models.'); return; }
+    status('Fetching the latest models from '+esc2(P.name)+'\u2026'); if(btn) btn.disabled=true;
+    fetchList(prov,key).then(function(list){
+      if(!list||!list.length) throw new Error('no models returned');
+      try{ uStore.setItem('ai_models_v2_'+prov,JSON.stringify({at:Date.now(),list:list})); }catch(e){}
+      try{ populateModels(prov); }catch(e){}
+      status('<span style="color:var(--sGreen)">\u2713 Loaded '+list.length+' models from '+esc2(P.name)+'</span>');
+    }).catch(function(e){ status('Could not load models from '+esc2(P.name)+': '+esc2(e&&e.message||'network error')); })
+      .then(function(){ if(btn) btn.disabled=false; });
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('#btnAiFetch,[data-airefresh]'); if(!t) return;
+    e.stopPropagation(); e.preventDefault();
+    var prov=t.id==='btnAiFetch'?((el('aiProvider')||{}).value||'gemini'):t.getAttribute('data-airefresh');
+    refresh(prov,t.id==='btnAiFetch'?t:null);
+  },true);
+  /* switching provider: remember the old key, load the key saved for the new provider */
+  document.addEventListener('change',function(e){
+    if(!e.target||e.target.id!=='aiProvider') return;
+    var oldP=uStore.getItem('ai_provider')||'gemini', newP=e.target.value, m=keys(), cur=uStore.getItem('ai_key')||'';
+    if(cur&&!m[oldP]){ m[oldP]=cur; saveKeys(m); }
+    if(m[newP]) uStore.setItem('ai_key',m[newP]); else uStore.removeItem('ai_key');
+    setTimeout(function(){ var P=AI_PROVIDERS[newP]; if(!P) return; status(m[newP]?('Using your saved '+esc2(P.name)+' key.'):('No '+esc2(P.name)+' key saved yet \u2014 paste one and tap Save.'));
+      if(m[newP]) refreshQuiet(newP); },0);
+  },true);
+  /* saving: remember the key for that provider */
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('#btnAiSave,#btnAiClear'); if(!t) return;
+    var prov=(el('aiProvider')||{}).value||'gemini', m=keys();
+    if(t.id==='btnAiSave'){ var k=(el('aiApiKey')&&el('aiApiKey').value.trim())||''; if(k){ m[prov]=k; saveKeys(m); } }
+    else { delete m[prov]; saveKeys(m); }
+  },true);
+  function refreshQuiet(prov){ var key=keys()[prov]; if(!key&&prov!=='openrouter') return; fetchList(prov,key).then(function(list){ if(!list||!list.length) return; try{ uStore.setItem('ai_models_v2_'+prov,JSON.stringify({at:Date.now(),list:list})); }catch(e){} try{ if((el('aiProvider')||{}).value===prov) populateModels(prov); }catch(e){} }).catch(function(){}); }
+  /* one-time: replace lists cached by the old, narrower fetch */
+  try{ if(!uStore.getItem('ai_models_v3')){ uStore.setItem('ai_models_v3','1'); setTimeout(function(){ refreshQuiet(uStore.getItem('ai_provider')||'gemini'); },2500); } }catch(e){}
 })();
 </script>
 </body>

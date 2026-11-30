@@ -39,3 +39,17 @@ All 12 test suites pass (194/194), same as before the restyle.
 - Fixed in this pass: journal reader Edit button invisible in dark mode; low-contrast day numbers in the
   habit calendar; 10px Home captions; 8px lock icons; task checkboxes enlarged from 24px to 40px;
   expense category/account buttons restyled as outlined chips.
+
+## Fixes (AI models, habit undo, settings)
+- AI › Models: the "↻ Models" button and "Refresh" link now show the list they fetch (the picker used to
+  redisplay the old cached list). Each provider keeps its own API key, so Groq no longer receives the
+  Gemini key (and vice versa). Gemini lists the newest text models including previews; Pro models are
+  labelled "paid / limited free". Groq lists its 20 newest models. A saved model is only replaced when
+  it no longer exists.
+- Habits: "Done today" is open by default with a clear header, so a ticked habit stays visible and one
+  tap unticks it (it used to vanish into a collapsed group).
+- Settings: switches render correctly (an invisible tap-area layer was painted solid), the Accessibility
+  switches match, Font style works again, section header restyled, time fields no longer cut off,
+  Journal reminder row no longer squeezed; the compact title bar on scroll is restyled.
+- Tests updated: SET-01 ignores capitalisation; AI-16 checks the new model-list policy. 194/194 pass;
+  crash test 0 errors.
