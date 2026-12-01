@@ -2220,6 +2220,13 @@ html#mbs#mbs .jrOtdRow .oy{font-size:11px!important}
 html#mbs#mbs #uaiWelcome .uaiCategory .mbSub{font-size:11px!important}
 html#mbs#mbs .mbAiStatus{min-height:40px}
 html#mbs#mbs .wk7 .wd{min-height:44px!important;min-width:40px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;cursor:pointer}
+html#mbs#mbs .mbJrRefs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+html#mbs#mbs .mbJrRefsT{flex:1 1 100%;font-family:var(--mb-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+html#mbs#mbs .mbJrRef{display:flex;align-items:center;gap:6px;max-width:100%;background:var(--card);color:var(--ink);border:2px solid var(--mb-edge);padding:6px 10px;min-height:40px;cursor:pointer;text-align:left}
+html#mbs#mbs .mbJrRef b{font-family:var(--mb-mono);font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+html#mbs#mbs .mbJrRef span{font-family:var(--mb-display);text-transform:uppercase;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+html#mbs#mbs .mbJrRef:active{transform:translate(2px,2px)}
+html#mbs#mbs .uaiMsg.err{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--coral)!important;border-left-width:6px!important}
 </style>
 </head>
 <body>
@@ -18415,9 +18422,13 @@ window.__HT_PRO__='productivity-suite-v2';
   var URLS={groq:'https://api.groq.com/openai/v1/chat/completions',mistral:'https://api.mistral.ai/v1/chat/completions',
     cerebras:'https://api.cerebras.ai/v1/chat/completions',openrouter:'https://openrouter.ai/api/v1/chat/completions',grok:'https://api.x.ai/v1/chat/completions'};
   function isReasoning(model){ return /gpt-oss|qwen|deepseek-r1|reason|thinking|magistral|qwq|grok-[3-9]-mini|minimax-m|kimi-k[2-9]-thinking/i.test(model); }
+  var GROQ_TPM=7600; /* Groq free tier: 8,000 tokens per minute, counted as prompt + max_completion_tokens */
+  function estTokens(t){ return Math.ceil(String(t||'').length/3.4); }
   function body(prov,model,prompt,max,opts,level,budgetBoost){ var lean=level>=2;
     var b={model:model,messages:[{role:'user',content:prompt}]};
-    var reasoning=isReasoning(model), budget=(max||300)+(reasoning?(opts.think?3000:1200):0)+(budgetBoost||0);
+    var reasoning=isReasoning(model), budget=Math.min(4096,(max||300)+(reasoning?(opts.think?1200:600):0)+(budgetBoost||0));
+    if(prov==='groq'){ var room=GROQ_TPM-estTokens(prompt); if(budget>room) budget=Math.max(700,room); }
+    if(opts._budget) budget=opts._budget;
     if(prov==='groq') b.max_completion_tokens=budget; else b.max_tokens=budget;
     if(!lean){
       if(prov==='groq'&&/gpt-oss/i.test(model)){ b.reasoning_effort=opts.think?'medium':'low'; b.include_reasoning=false; }
@@ -18439,10 +18450,28 @@ window.__HT_PRO__='productivity-suite-v2';
     var headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
     if(prov==='openrouter'){ headers['HTTP-Referer']=location.origin||'https://momentum.app'; headers['X-Title']='Momentum'; }
     var timeout=opts.think?70000:50000;
+    function trimMiddle(p,targetChars){
+      if(p.length<=targetChars) return p;
+      var cut=p.length-targetChars, head=Math.min(p.length, Math.floor(targetChars*0.55)), tailStart=head+cut;
+      return p.slice(0,head)+'\n[... older data trimmed to fit the AI provider\'s size limit ...]\n'+p.slice(tailStart);
+    }
+    var shrinks=0;
     function send(level,boost){
       return aiFetch(url,{method:'POST',headers:headers,body:JSON.stringify(body(prov,model,prompt,max,opts,level,boost))},timeout)
         .then(function(r){
           if(r.ok) return r.json();
+          if((r.status===413||r.status===429)&&shrinks<3){
+            return r.clone().text().then(function(t){
+              var m=t.match(/Limit\s*(\d+)\s*,\s*Requested\s*(\d+)/i);
+              if(!m||!/too large|tokens per minute|TPM/i.test(t)) return aiHttpError(r);
+              shrinks++;
+              var limit=+m[1], req=+m[2], over=req-limit+250, cur=body(prov,model,prompt,max,opts,level,boost), curBudget=cur.max_completion_tokens||cur.max_tokens||1000;
+              var nb=curBudget-over;
+              if(nb>=700){ opts._budget=nb; }
+              else { opts._budget=700; var needTok=over-(curBudget-700); prompt=trimMiddle(prompt, Math.max(2500, prompt.length-Math.ceil(needTok*3.6)-400)); }
+              return send(level,boost);
+            });
+          }
           if(level<2&&(r.status===400||r.status===422)){
             return r.clone().text().then(function(t){
               if(/decommission|does not exist|model_not_found|not found|no longer supported/i.test(t)) return aiHttpError(r);
@@ -18467,6 +18496,9 @@ window.__HT_PRO__='productivity-suite-v2';
         try{ uStore.setItem('ai_model',def); syncAiCfgToNative(); }catch(e){}
         try{ toastN('AI model '+model+' was retired \u2014 switched to '+def); }catch(e){}
         var o2={}; for(var k in opts) o2[k]=opts[k]; o2._switched=true; return oaCall(prov,key,def,prompt,max,o2);
+      }
+      if(err&&(err.status===413||err.status===429)&&/too large|tokens per minute|TPM/i.test(msg)){
+        var e2=new Error('This question needs more of your data than '+(P&&P.name||prov)+'\u2019s free plan allows in one minute, even after trimming. Try a narrower question (for example \u201cthis month\u201d), wait a minute, or pick a model with a higher limit in Settings \u203a AI preferences.'); e2.status=err.status; throw e2;
       }
       throw err;
     });
@@ -18567,6 +18599,7 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
         var lines=String(s).split('\n'), out=[], skip=false;
         for(var i=0;i<lines.length;i++){
           var L=lines[i], head=/^[A-Z][A-Z &\/()0-9,'-]{2,}:/.test(L);
+          if(R.money&&/^(MONEY this month|CATEGORIES:|ACCOUNT:|INCOME CATEGORIES:|CARD:|BILL:|RECURRING:)/.test(L)) continue;
           if(head) skip=(R.sleep&&/^SLEEP/.test(L))||(R.money&&/^(EXPENSES|TRANSACTIONS|MONEY|ACCOUNTS|BUDGETS|SPENDING|BILLS|CREDIT)/.test(L))||(R.tasks&&/^(TASKS|SUBTASKS|OVERDUE)/.test(L));
           if(!skip) out.push(L);
         }
@@ -19046,6 +19079,61 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
   function upd(){ try{ var o=document.getElementById('onbOverlay'); var on=!!(o&&o.style.display!=='none'&&o.getClientRects().length); document.documentElement.classList.toggle('mbOnb',on); }catch(e){} }
   upd(); setTimeout(upd,300); setTimeout(upd,1200);
   try{ var o=document.getElementById('onbOverlay'); if(o) new MutationObserver(upd).observe(o,{attributes:true,attributeFilter:['style','class']}); }catch(e){}
+})();
+
+/* ===================== Journal: no AI tab (the AI tab covers it) ===================== */
+(function(){
+  function fix(){ try{ var it=document.querySelector('.jrNavItem[data-jv="insights"]'); if(it){ if(!it.classList.contains('mbRemoved')) it.classList.add('mbRemoved'); if(it.classList.contains('on')){ var t=document.querySelector('.jrNavItem[data-jv="timeline"]'); if(t) t.click(); } } }catch(e){} }
+  fix(); setTimeout(fix,400);
+  try{ var nav=document.getElementById('jrNav'); if(nav) new MutationObserver(fix).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']}); }catch(e){}
+})();
+
+/* ===================== AI answers link to the journal entries they mention ===================== */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  var MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  function entries(){ try{ return (state.jr||[]).filter(function(e){ return e&&e.id&&e.date; }); }catch(e){ return []; } }
+  function plain(h){ var d=document.createElement('div'); d.innerHTML=String(h||''); return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+  function refsFor(text){
+    var t=String(text||''), low=t.toLowerCase(), found=[], seen={}, list=entries();
+    function add(e,pos){ if(!seen[e.id]){ seen[e.id]=1; found.push({e:e,pos:pos}); } }
+    /* ISO dates */
+    var re=/\b(20\d\d-\d\d-\d\d)\b/g, m;
+    while((m=re.exec(t))){ var d=m[1]; list.filter(function(e){ return e.date===d; }).slice(0,2).forEach(function(e){ add(e,m.index); }); }
+    /* "Nov 28", "November 28", "28 Nov" (current or given year) */
+    var re2=/\b(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d\d))?|(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:,?\s+(20\d\d))?)\b/gi;
+    while((m=re2.exec(t))){
+      var mon=MON.indexOf((m[1]||m[5]).toLowerCase().slice(0,3))+1, day=+(m[2]||m[4]), yr=m[3]||m[6];
+      var mmdd='-'+String(mon).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+      var hit=list.filter(function(e){ return e.date.slice(4)===mmdd&&(!yr||e.date.slice(0,4)===yr); }).sort(function(a,b){ return a.date<b.date?1:-1; });
+      if(hit.length) add(hit[0],m.index);
+    }
+    /* titles quoted or mentioned */
+    list.forEach(function(e){ var ti=String(e.title||'').trim(); if(ti.length<4) return; var tl=ti.toLowerCase();
+      var q=['"'+tl+'"','\u201c'+tl+'\u201d','\''+tl+'\''].map(function(x){ return low.indexOf(x); }).filter(function(i){ return i>=0; });
+      if(q.length){ add(e,q[0]); return; }
+      if(/\s/.test(ti)&&ti.length>=8){ var re3=new RegExp('\\b'+tl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'); var mm=re3.exec(low); if(mm) add(e,mm.index); } });
+    found.sort(function(a,b){ return a.pos-b.pos; });
+    return found.slice(0,5).map(function(x){ return x.e; });
+  }
+  function nice(ds){ try{ return new Date(ds+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:(ds.slice(0,4)===String(new Date().getFullYear())?undefined:'numeric')}); }catch(e){ return ds; } }
+  function process(){
+    try{
+      document.querySelectorAll('#uaiLog .uaiMsg.bot:not([data-mbjr])').forEach(function(msg){
+        msg.setAttribute('data-mbjr','1');
+        var refs=refsFor(msg.textContent); if(!refs.length) return;
+        var row=document.createElement('div'); row.className='mbJrRefs';
+        row.innerHTML='<span class="mbJrRefsT">From your journal</span>'+refs.map(function(e){ var ti=String(e.title||'').trim()||plain(e.content).slice(0,40)||'Untitled'; return '<button type="button" class="mbJrRef" data-jr-open="'+esc(e.id)+'"><b>'+esc(nice(e.date))+'</b><span>'+esc(ti)+'</span></button>'; }).join('');
+        msg.appendChild(row);
+      });
+    }catch(e){}
+  }
+  window.mbJournalRefsFor=refsFor;
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-jr-open]'); if(!b) return; e.preventDefault(); e.stopPropagation(); var id=b.getAttribute('data-jr-open'); try{ showTab('pgJr'); setTimeout(function(){ try{ openJrRead(id); }catch(x){} },150); }catch(x){} },true);
+  try{ var lg=el('uaiLog'); if(lg) new MutationObserver(function(){ clearTimeout(process._t); process._t=setTimeout(process,30); }).observe(lg,{childList:true}); }catch(e){}
+  setTimeout(process,500);
+  /* ask the model to name entries by date and title so they can be linked */
+  try{ if(typeof uaiPrompt==='function'){ var up=uaiPrompt; uaiPrompt=function(){ var p=up.apply(this,arguments); try{ p=p.replace(/\n\nUser: /,'\n\nJOURNAL REFERENCES: When you refer to a specific journal entry, always include its date as YYYY-MM-DD and its title in quotes, e.g. 2026-11-28 "Pushing through". The app turns these into links.\n\nUser: '); }catch(e){} return p; }; } }catch(e){}
 })();
 </script>
 </body>

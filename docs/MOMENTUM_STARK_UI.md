@@ -161,3 +161,16 @@ All 12 test suites pass (194/194), same as before the restyle.
 - Results: 143/143 tests; crash test 0 errors; contrast issues 0; tap-target issues 0; clipped text 0;
   layout OK at 360/390/430/768/1024/1280/1440 px. Kept on purpose: red delete buttons, green/amber
   percentages in Insights, palette swatches, habit templates such as "Sleep by 11" (these are habits).
+
+## Journal AI tab removed; request-size fix; journal links in answers
+- Journal tabs: Timeline, Calendar, Photos, Mood (the AI tab only duplicated the main AI tab).
+- "Request too large (413)": Groq counts prompt + reserved reply tokens against its 8,000 tokens/minute free
+  limit, and the reply reservation was up to 5,200. Now: realistic reservation (+600 / +1,200 for thinking,
+  max 4,096), shrunk to fit Groq's limit for long prompts; on a 413 the app reads "Limit X, Requested Y",
+  retries with a smaller reservation and, if needed, trims the middle of the data context (instructions and
+  question kept). Leftover money lines (MONEY this month, CATEGORIES, ACCOUNT) removed from the AI context.
+  Plain-language message only if it still cannot fit.
+- AI answers that mention journal entries (by date or quoted/multi-word title) get a "From your journal" row
+  of buttons that open those entries; the AI is asked to cite entries as YYYY-MM-DD "Title".
+- Fixed during testing: a class observer on the journal tabs re-triggered itself and froze the page.
+- 143/143 tests; crash test 0 errors.
