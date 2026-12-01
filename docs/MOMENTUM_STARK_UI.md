@@ -134,3 +134,13 @@ All 12 test suites pass (194/194), same as before the restyle.
   buttons keep working). Memories (under Calendar) restyled: label chip, uppercase heading, black
   "1 YEAR AGO" tag, two-line preview instead of a one-line clip.
 - Tests: NAV-02 (order), HOME-05 (shortcuts), NAV-03 (workout shortcut). 143/143; crash test 0 errors.
+
+## AI tab refresh; Notifications trimmed
+- AI tab: status chip under the title (provider · model, green when connected, red "AI not set up";
+  tap to open AI configuration); greeting no longer mentions money; "What can I help with?" heading
+  and starter tiles with a one-line description; conversation with black user bubbles and bordered
+  "Momentum AI" reply cards (red edge on errors), header hidden while empty; chat bar chips scroll
+  with a fade instead of being clipped, input and send joined. The page reserves the chat bar's height,
+  so AI configuration and long chats scroll fully above it (was hidden behind it).
+- Notifications: "Exact timing" and "Credit card reminders" rows removed.
+- 143/143 tests; crash test 0 errors.
