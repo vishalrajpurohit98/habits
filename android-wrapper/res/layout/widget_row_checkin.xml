@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="52dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+    <LinearLayout android:id="@+id/row_body" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingRight="10dp">
+        <TextView android:id="@+id/row_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/mbw_ink" android:textSize="16sp" android:textStyle="bold" android:fontFamily="sans-serif-condensed"
+            android:textAllCaps="true" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/row_tag" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+            android:textColor="@color/mbw_mut" android:textSize="11sp" android:fontFamily="monospace" android:maxLines="1" android:includeFontPadding="false"/>
+    </LinearLayout>
+    <TextView android:id="@+id/row_chk" android:layout_width="40dp" android:layout_height="40dp" android:gravity="center"
+        android:background="@drawable/mbw_box_off" android:textColor="@color/mbw_on_ink" android:textSize="18sp" android:textStyle="bold"
+        android:includeFontPadding="false"/>
+</LinearLayout>

@@ -2114,6 +2114,7 @@ html#mbs#mbs .mbInsWk{margin:10px 0 4px!important}
 html#mbs#mbs #pgSet .tuneSegRow:has([data-tuneseg="textsize"]) > label{display:none!important}
 html#mbs#mbs #mbWeekly .mbWkCard{display:block;background:var(--card);border:var(--mb-bw) solid var(--mb-edge);box-shadow:var(--mb-shadow);margin-bottom:18px}
 html#mbs#mbs #mbWeekly .mbWkCard .sectLbl{margin-bottom:12px!important}
+html#mbs#mbs #tabbar .navCreate, html#mbs#mbs #tabbar .tab.navCreate{display:none!important}
 </style>
 </head>
 <body>
@@ -17397,6 +17398,7 @@ function handleLaunchAction(){
     else if(_la.addHabit){ showTab('pgToday'); setTimeout(function(){openEdit(null);},150); }
     else if(_la.workout){ showTab('pgStats'); if(_la.workout!=='1') setTimeout(function(){ try{ openLog(_la.workout); }catch(e){ try{ openEx(_la.workout); }catch(e2){} } },180); }
     else if(_la.add){ openExpFromWidget(_la.add, _la.acct); }
+    else if(_la.openJournal){ showTab('pgJr'); setTimeout(function(){ try{ openJrRead(_la.openJournal); }catch(e){} },180); }
     else if(_la.addJournal){ showTab('pgJr'); setTimeout(function(){ if(typeof openJr==='function') openJr(null); },150); }
     else if(_la.addSleep){ showTab('pgToday'); setTimeout(function(){ if(typeof openSleep==='function') openSleep(today()); },150); }
     else if(_la.addMood){ setTimeout(function(){ if(typeof openSheet==='function'){ openSheet('moodSheet'); try{ if($('moGrid')) renderMoodToday(); if($('mogrid')){ renderMoodCal(); renderMoodStats(); } }catch(e){} } },160); }
@@ -18670,7 +18672,8 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
           var c=e.target.closest('[data-hh-chk]'); if(c){ e.preventDefault(); var id=c.getAttribute('data-hh-chk'); try{ tapMain(id); if(typeof haptic==='function') haptic(); }catch(x){} render(); try{ renderHome(); }catch(x){} return; }
           var o=e.target.closest('[data-hh-open]'); if(o){ e.preventDefault(); try{ openDetail(o.getAttribute('data-hh-open')); }catch(x){} return; }
           var a=e.target.closest('[data-hh-all]'); if(a){ e.preventDefault(); showTab('pgHabits'); return; }
-          var w=e.target.closest('[data-hh-week]'); if(w){ e.preventDefault(); if(window.mbOpenWeekly) window.mbOpenWeekly(); }
+          var w=e.target.closest('[data-hh-week]'); if(w){ e.preventDefault(); if(window.mbOpenWeekly) window.mbOpenWeekly(); return; }
+          var k=e.target.closest('[data-hh-wk]'); if(k){ e.preventDefault(); var q=document.querySelector('#quickAccess [data-qa="workout"]'); if(q) q.click(); }
         }); }
       var list=dueToday(), ds=today(), done=0;
       var rows=list.map(function(h){ var t=targ(h), v=val(h,ds), ok=v>=t; if(ok) done++;
@@ -18679,7 +18682,7 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
           +'<button type="button" class="mbHHchk'+(ok?' on':'')+'" data-hh-chk="'+esc(h.id)+'" aria-label="'+(ok?'Untick ':'Tick ')+esc(h.name)+'" aria-pressed="'+ok+'">'+(ok?icon('check'):(t>1?'+':''))+'</button></div>'; });
       sec.innerHTML='<div class="sectLbl">'+icon('check')+'Today\u2019s habits</div>'
         +(list.length?'<div class="mbHHlist">'+rows.join('')+'</div>':'<div class="mbHHempty">No habits due today.</div>')
-        +'<div class="mbHHfoot"><span class="mbHHcount">'+done+' of '+list.length+' done</span><span class="mbHHlinks"><button type="button" class="linkBtn" data-hh-week>Weekly review</button><button type="button" class="linkBtn" data-hh-all>All habits \u2192</button></span></div>';
+        +'<div class="mbHHfoot"><span class="mbHHcount">'+done+' of '+list.length+' done</span><span class="mbHHlinks"><button type="button" class="linkBtn" data-hh-week>Weekly review</button><button type="button" class="linkBtn" data-hh-wk>Workout</button><button type="button" class="linkBtn" data-hh-all>All habits \u2192</button></span></div>';
     }catch(e){}
   }
   window.mbRenderHomeHabits=render;

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Momentum stark widgets (light) -->
+    <color name="mbw_bg">#FFFFFFFF</color>
+    <color name="mbw_ink">#FF000000</color>
+    <color name="mbw_mut">#FF4A4A4A</color>
+    <color name="mbw_on_ink">#FFFFFFFF</color>
+    <string name="wg_checkin_label">Habits · Check in</string>
+    <string name="wg_checkin_desc">Today\'s habits. Tap the box to check in (or +1 for count habits); tap a name to open it.</string>
+    <string name="wg_journal_label">Journal</string>
+    <string name="wg_journal_desc">Log today\'s mood in one tap, write a quick note without opening the app, or start a full entry.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Momentum stark widgets (dark) -->
+    <color name="mbw_bg">#FF000000</color>
+    <color name="mbw_ink">#FFFFFFFF</color>
+    <color name="mbw_mut">#FFA3A3A3</color>
+    <color name="mbw_on_ink">#FF000000</color>
+</resources>

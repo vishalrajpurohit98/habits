@@ -53,7 +53,7 @@ public class WidgetListService extends RemoteViewsService {
             rows.clear();
             try {
                 WidgetStore st = WidgetStore.load(ctx);
-                if ("habits".equals(kind)) buildHabits(st);
+                if ("habits".equals(kind) || "checkin".equals(kind)) buildHabits(st);
                 else if ("workouts".equals(kind)) buildWorkouts(st);
                 else buildTasks(st);
             } catch (Exception ignored) { }
@@ -118,6 +118,20 @@ public class WidgetListService extends RemoteViewsService {
                 v.setOnClickFillInIntent(R.id.row_body, fi);
                 return v;
             }
+            if ("checkin".equals(kind)) {
+                RemoteViews c = new RemoteViews(ctx.getPackageName(), R.layout.widget_row_checkin);
+                c.setTextViewText(R.id.row_title, r.title);
+                c.setTextViewText(R.id.row_tag, r.done ? "DONE \u00b7 tap the box to undo" : (r.tag == null ? "" : r.tag));
+                c.setTextColor(R.id.row_title, ctx.getResources().getColor(r.done ? R.color.mbw_mut : R.color.mbw_ink));
+                c.setTextViewText(R.id.row_chk, r.done ? "\u2713" : (r.chkText == null ? "" : r.chkText));
+                c.setTextColor(R.id.row_chk, ctx.getResources().getColor(r.done ? R.color.mbw_on_ink : R.color.mbw_ink));
+                c.setInt(R.id.row_chk, "setBackgroundResource", r.done ? R.drawable.mbw_box_on : R.drawable.mbw_box_off);
+                Intent o = new Intent(); o.putExtra("op", "open_habit"); o.putExtra("id", r.id);
+                c.setOnClickFillInIntent(R.id.row_body, o);
+                Intent tg = new Intent(); tg.putExtra("op", "toggle_habit"); tg.putExtra("id", r.id);
+                c.setOnClickFillInIntent(R.id.row_chk, tg);
+                return c;
+            }
             boolean habit = "habits".equals(kind);
             RemoteViews v = new RemoteViews(ctx.getPackageName(),
                     habit ? R.layout.widget_row_habit : R.layout.widget_row_task);
@@ -147,7 +161,7 @@ public class WidgetListService extends RemoteViewsService {
 
         @Override public int getCount() { return rows.size(); }
         @Override public RemoteViews getLoadingView() { return null; }
-        @Override public int getViewTypeCount() { return 2; }
+        @Override public int getViewTypeCount() { return 3; }
         @Override public long getItemId(int position) { return position; }
         @Override public boolean hasStableIds() { return false; }
         @Override public void onDestroy() { rows.clear(); }

@@ -99,27 +99,20 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".LogHubWidget" android:exported="true" android:label="@string/wg_loghub_label">
+        <receiver android:name=".CheckInWidget" android:exported="true" android:label="@string/wg_checkin_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_loghub_info"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_checkin_info"/>
         </receiver>
+        <receiver android:name=".JournalWidget" android:exported="true" android:label="@string/wg_journal_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_journal_info"/>
+        </receiver>
+        <!-- LogHubWidget removed (replaced by CheckInWidget and JournalWidget) -->
         <!-- TasksWidget removed: Tasks is no longer part of the app -->
-        <receiver android:name=".HabitsWidget" android:exported="true" android:label="@string/wg_habits_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_habits_info"/>
-        </receiver>
+        <!-- HabitsWidget removed (replaced by CheckInWidget and JournalWidget) -->
         <!-- MoneyWidget removed: Money is no longer part of the app -->
-        <receiver android:name=".MoodWidget" android:exported="true" android:label="@string/wg_mood_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mood_info"/>
-        </receiver>
-        <receiver android:name=".WorkoutWidget" android:exported="true" android:label="@string/wg_workout_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_workout_info"/>
-        </receiver>
-        <receiver android:name=".AiWidget" android:exported="true" android:label="@string/wg_ai_label">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ai_info"/>
-        </receiver>
+        <!-- MoodWidget removed (replaced by CheckInWidget and JournalWidget) -->
+        <!-- WorkoutWidget removed (replaced by CheckInWidget and JournalWidget) -->
+        <!-- AiWidget removed (replaced by CheckInWidget and JournalWidget) -->
     </application>
 </manifest>

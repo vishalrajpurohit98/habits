@@ -111,3 +111,17 @@ All 12 test suites pass (194/194), same as before the restyle.
 - Backup reminder: a Home card when the last backup is 30+ days old (or never, after a week of use);
   "Back up now" runs the backup, "Later" snoozes 7 days. Each successful backup resets it.
 - Tests: HOME-05 (today's habits + header buttons), SET-12 (appearance), DATA-03 (6 sheets). 144/144.
+
+## No centre +; new Android widgets
+- Bottom bar: Home, Habits, AI, Journal (the centre + / desktop "Create" is gone). New habits: + on the Habits
+  page; new journal entries: Write on the Journal page; workouts: "Workout" link under Today's habits on Home.
+- Android: all earlier widgets (Log hub, Habits, Tasks, Money, Mood, Workout, Ask AI) are removed. Two new
+  widgets in the Momentum stark style (light/dark follow the phone):
+  * Habits · Check in (CheckInWidget): today's habits, box = check in / +1 / undo, name = open the habit,
+    header = done / due, percentage and progress bar; tap the header to open Habits.
+  * Journal (JournalWidget): one-tap mood for today (tap again to clear), Quick note (native popup, saves
+    to today's journal without opening the app), Write entry (opens the editor), latest entry preview
+    (opens that entry; new "openJournal" launch link on both sides).
+  Verified by compiling a debug APK with the real Android toolchain (JDK 17, SDK 34, build-tools 35):
+  the APK declares exactly these two widget providers. Not yet tried on a device.
+- Tests: NAV-02/NAV-03 (no +), AI-12, RM-02, TRM-01 updated. 143/143; crash test 0 errors.

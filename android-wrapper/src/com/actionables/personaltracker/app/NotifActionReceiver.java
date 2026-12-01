@@ -35,7 +35,7 @@ public class NotifActionReceiver extends BroadcastReceiver {
                     else if ("completed".equals(t.optString("status"))) msg = "Already completed";
                     else { st.toggleTask(task); msg = st.commit(false) ? "Task completed" : "Unable to save"; }
                 }
-                WidgetHub.refreshProviders(c, new Class<?>[]{HabitsWidget.class, TasksWidget.class});
+                WidgetHub.refreshAll(c);
                 if (msg != null) WidgetActionReceiver.toast(c, msg);
                 if (nm != null) nm.cancel(nid);
             } else if (SNOOZE.equals(act)) {

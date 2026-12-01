@@ -22,8 +22,7 @@ public final class WidgetHub {
 
     /** One stateless renderer per widget type (perf: reused, no broadcasts needed). */
     static final BaseWidget[] RENDERERS = {
-            new TasksWidget(), new HabitsWidget(), new MoneyWidget(),
-            new MoodWidget(), new WorkoutWidget(), new AiWidget()
+            new CheckInWidget(), new JournalWidget()
     };
 
     /* perf: refreshes are coalesced on the main thread so a burst of saves
