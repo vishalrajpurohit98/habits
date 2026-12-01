@@ -144,3 +144,20 @@ All 12 test suites pass (194/194), same as before the restyle.
   so AI configuration and long chats scroll fully above it (was hidden behind it).
 - Notifications: "Exact timing" and "Credit card reminders" rows removed.
 - 143/143 tests; crash test 0 errors.
+
+## AI preferences in Settings; app-wide consistency pass (final build)
+- AI configuration moved off the AI tab into Settings › AI preferences (its own page, always expanded).
+  Every route opens it: Settings card, AI status chip, "Set up" card, "…" › AI settings, chat error buttons.
+- Automated consistency audit of 30 screens/sheets in light and dark (removed-feature wording, rounded
+  corners, soft shadows, fonts, off-palette colours) plus visual review. Fixed:
+  * Copy: sign-in subtitle, onboarding (welcome and sync steps; "More" no longer exists), search hint and
+    placeholder, Home insight placeholder, Data › Recently deleted, Notifications card subtitle, AI setup card.
+  * Style: onboarding restyled and covers the tab bar; soft shadows on journal rows, Insights cards,
+    habit performance cards and workout cards; habit detail name/stats in ink; search shortcut buttons;
+    Settings list rows as uppercase headings; Workouts title; Fitness chart in ink; workout personal-best
+    value; Appearance presets note removed; date fields no longer clip (date-range card, new entry).
+  * Hidden sheets of removed features (task, expense, budgets, sleep, bills, task/expense export) disabled.
+  * Accessibility: 11px minimum for new text; 40px+ tap targets for the AI status chip and week-strip days.
+- Results: 143/143 tests; crash test 0 errors; contrast issues 0; tap-target issues 0; clipped text 0;
+  layout OK at 360/390/430/768/1024/1280/1440 px. Kept on purpose: red delete buttons, green/amber
+  percentages in Insights, palette swatches, habit templates such as "Sleep by 11" (these are habits).
