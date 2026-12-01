@@ -2115,6 +2115,25 @@ html#mbs#mbs #pgSet .tuneSegRow:has([data-tuneseg="textsize"]) > label{display:n
 html#mbs#mbs #mbWeekly .mbWkCard{display:block;background:var(--card);border:var(--mb-bw) solid var(--mb-edge);box-shadow:var(--mb-shadow);margin-bottom:18px}
 html#mbs#mbs #mbWeekly .mbWkCard .sectLbl{margin-bottom:12px!important}
 html#mbs#mbs #tabbar .navCreate, html#mbs#mbs #tabbar .tab.navCreate{display:none!important}
+html#mbs#mbs .mbShort{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:420px){
+html#mbs#mbs .mbShort{grid-template-columns:1fr}
+}
+html#mbs#mbs .mbShortBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--mb-edge);box-shadow:var(--mb-shadow-sm);padding:10px 12px;cursor:pointer}
+html#mbs#mbs .mbShortBtn b{font-family:var(--mb-display);text-transform:uppercase;font-weight:700;font-size:16px}
+html#mbs#mbs .mbShortBtn span{font-family:var(--mb-mono);font-size:11px;color:var(--mut)}
+html#mbs#mbs .mbShortBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mb-edge)}
+html#mbs#mbs #jrView-mood .jmHero, html#mbs#mbs #jrTalkBtnAi{display:none!important}
+html#mbs#mbs .jrMemHead{display:block;width:fit-content;font-family:var(--mb-mono)!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.06em!important;background:var(--ink)!important;color:var(--bg)!important;padding:4px 8px!important;margin:4px 0 12px!important}
+html#mbs#mbs #jrView-memories .setCard{padding:16px!important}
+html#mbs#mbs #jrView-memories .lbl, html#mbs#mbs #jrOtdHead{display:flex!important;align-items:center;gap:8px;font-family:var(--mb-display)!important;text-transform:uppercase!important;font-weight:700!important;font-size:18px!important;letter-spacing:.01em!important;color:var(--ink)!important;margin:0 0 10px!important}
+html#mbs#mbs #jrView-memories .lbl .bIc, html#mbs#mbs #jrView-memories .lbl svg, html#mbs#mbs #jrOtdHead .bIc, html#mbs#mbs #jrOtdHead svg{color:var(--ink)!important;stroke:var(--ink)!important;width:18px;height:18px}
+html#mbs#mbs .jrOtdRow{display:grid!important;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0!important;border-top:1px solid var(--line)!important;cursor:pointer;background:none!important}
+html#mbs#mbs .jrOtdRow:first-child{border-top:0!important}
+html#mbs#mbs .jrOtdRow .oy{font-family:var(--mb-mono)!important;font-size:10.5px!important;font-weight:700!important;text-transform:uppercase!important;background:var(--ink)!important;color:var(--bg)!important;padding:3px 6px!important;white-space:nowrap;margin-top:1px}
+html#mbs#mbs .jrOtdRow .ot{font-size:14px!important;line-height:1.4!important;color:var(--ink)!important;white-space:normal!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip!important}
+html#mbs#mbs #jrView-memories .jrMut{font-family:var(--mb-mono)!important;font-size:12px!important;color:var(--mut)!important}
+html#mbs#mbs .mbRangeCard{margin-top:16px!important}
 </style>
 </head>
 <body>
@@ -18666,7 +18685,7 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
       var pg=el('pgToday'); if(!pg) return;
       var sp=pg.querySelector('.hmSpaces'); if(sp) sp.classList.add('mbRemoved');
       var sec=el('mbHomeHabits');
-      if(!sec){ sec=document.createElement('section'); sec.id='mbHomeHabits'; sec.className='hmSec mbHH';
+      if(!sec){ sec=document.createElement('section'); sec.id='mbHomeHabits'; sec.className='hmSec mbHH mbShortSec';
         var anchor=sp||pg.querySelector('.hmSec'); if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(sec,anchor); else (el('homeOverview')||pg).appendChild(sec);
         sec.addEventListener('click',function(e){
           var c=e.target.closest('[data-hh-chk]'); if(c){ e.preventDefault(); var id=c.getAttribute('data-hh-chk'); try{ tapMain(id); if(typeof haptic==='function') haptic(); }catch(x){} render(); try{ renderHome(); }catch(x){} return; }
@@ -18675,14 +18694,11 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
           var w=e.target.closest('[data-hh-week]'); if(w){ e.preventDefault(); if(window.mbOpenWeekly) window.mbOpenWeekly(); return; }
           var k=e.target.closest('[data-hh-wk]'); if(k){ e.preventDefault(); var q=document.querySelector('#quickAccess [data-qa="workout"]'); if(q) q.click(); }
         }); }
-      var list=dueToday(), ds=today(), done=0;
-      var rows=list.map(function(h){ var t=targ(h), v=val(h,ds), ok=v>=t; if(ok) done++;
-        var prog=(h.type==='count'||t>1)?'<span class="mbHHp">'+Math.min(v,t)+' / '+t+(h.unit?' '+esc(h.unit):'')+'</span>':'';
-        return '<div class="mbHHrow'+(ok?' done':'')+'"><button type="button" class="mbHHname" data-hh-open="'+esc(h.id)+'"><span class="mbHHe">'+esc(h.emoji||'')+'</span><span class="mbHHn">'+esc(h.name)+'</span>'+prog+'</button>'
-          +'<button type="button" class="mbHHchk'+(ok?' on':'')+'" data-hh-chk="'+esc(h.id)+'" aria-label="'+(ok?'Untick ':'Tick ')+esc(h.name)+'" aria-pressed="'+ok+'">'+(ok?icon('check'):(t>1?'+':''))+'</button></div>'; });
-      sec.innerHTML='<div class="sectLbl">'+icon('check')+'Today\u2019s habits</div>'
-        +(list.length?'<div class="mbHHlist">'+rows.join('')+'</div>':'<div class="mbHHempty">No habits due today.</div>')
-        +'<div class="mbHHfoot"><span class="mbHHcount">'+done+' of '+list.length+' done</span><span class="mbHHlinks"><button type="button" class="linkBtn" data-hh-week>Weekly review</button><button type="button" class="linkBtn" data-hh-wk>Workout</button><button type="button" class="linkBtn" data-hh-all>All habits \u2192</button></span></div>';
+      var list=dueToday(), ds=today(), done=0; list.forEach(function(h){ if(val(h,ds)>=targ(h)) done++; });
+      sec.innerHTML='<div class="sectLbl">\u2192 Shortcuts</div>'
+        +'<div class="mbShort"><button type="button" class="mbShortBtn" data-hh-week><b>Weekly review</b><span>Habits, mood and journal</span></button>'
+        +'<button type="button" class="mbShortBtn" data-hh-wk><b>Workout</b><span>Start or log a session</span></button>'
+        +'<button type="button" class="mbShortBtn" data-hh-all><b>Habits</b><span>'+done+' of '+list.length+' done today</span></button></div>';
     }catch(e){}
   }
   window.mbRenderHomeHabits=render;
@@ -18816,6 +18832,30 @@ var MB_REMOVED={money:true,sleep:true,vault:true,tasks:true};
   first();
   try{ if(typeof renderHome==='function'){ var rh=renderHome; renderHome=function(){ var r=rh.apply(this,arguments); render(); return r; }; } }catch(e){}
   setTimeout(render,800);
+})();
+
+/* ===================== Tab order, Home shortcuts, Journal clean-up ===================== */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  /* AI first, Home second (real DOM order, so the desktop numbering and swipe order follow) */
+  function orderTabs(){
+    try{
+      var bar=el('tabbar'); if(!bar) return;
+      var ai=bar.querySelector('.tab[data-tab="pgAI"]'), home=bar.querySelector('.tab[data-tab="pgToday"]');
+      if(ai&&home&&ai.parentNode===home.parentNode&&home.previousElementSibling!==ai) home.parentNode.insertBefore(ai,home);
+    }catch(e){}
+  }
+  orderTabs(); setTimeout(orderTabs,300);
+  /* Journal: "Insights for a date range" lives under Calendar */
+  function moveRange(){
+    try{
+      var ins=el('jrView-insights'), cal=el('jrView-calendar'); if(!ins||!cal) return;
+      var card=[].slice.call(ins.querySelectorAll('.setCard')).find(function(c){ return /Insights for a date range/i.test(c.textContent); });
+      if(card&&card.parentNode!==cal){ card.classList.add('mbRangeCard'); var day=el('jrCalDay'); if(day&&day.parentNode===cal) cal.insertBefore(card,day.nextSibling); else cal.appendChild(card); }
+    }catch(e){}
+  }
+  moveRange(); setTimeout(moveRange,400);
+  try{ var mo=new MutationObserver(function(){ clearTimeout(moveRange._t); moveRange._t=setTimeout(moveRange,80); }); var ins=el('jrView-insights'); if(ins) mo.observe(ins,{childList:true}); }catch(e){}
 })();
 </script>
 </body>

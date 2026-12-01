@@ -125,3 +125,12 @@ All 12 test suites pass (194/194), same as before the restyle.
   Verified by compiling a debug APK with the real Android toolchain (JDK 17, SDK 34, build-tools 35):
   the APK declares exactly these two widget providers. Not yet tried on a device.
 - Tests: NAV-02/NAV-03 (no +), AI-12, RM-02, TRM-01 updated. 143/143; crash test 0 errors.
+
+## Tab order, Home shortcuts, Journal clean-up
+- Bottom bar / sidebar order: AI, Home, Habits, Journal (DOM order, so numbering and swipe follow).
+- Home: habit check boxes removed; a Shortcuts card (Weekly review, Workout, Habits with today's count).
+- Journal: Mood view no longer shows the "How are you feeling? / Write today's entry" card; AI view no longer
+  shows "Talk or write about my day"; "Insights for a date range" moved from AI to Calendar (same card,
+  buttons keep working). Memories (under Calendar) restyled: label chip, uppercase heading, black
+  "1 YEAR AGO" tag, two-line preview instead of a one-line clip.
+- Tests: NAV-02 (order), HOME-05 (shortcuts), NAV-03 (workout shortcut). 143/143; crash test 0 errors.
